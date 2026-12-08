@@ -1,0 +1,722 @@
+[
+ {
+  "label": "Green St between Grant & Stockton",
+  "nbhd": "North Beach",
+  "lat": 37.79972,
+  "lon": -122.40741,
+  "kind": "love",
+  "w": 3,
+  "quote": "Top answer: Green between Grant and Stockton in North Beach",
+  "src": "r/sanfrancisco favorite street blocks"
+ },
+ {
+  "label": "Columbus Ave & Grant Ave",
+  "nbhd": "North Beach",
+  "lat": 37.79823,
+  "lon": -122.40721,
+  "kind": "love",
+  "w": 6,
+  "quote": "North Beach: amazing balance of nightlife, shopping, restaurants, density; 'Hell yeah it's worth it. Give up...",
+  "src": "r/AskSF Is moving to North Beach worth it"
+ },
+ {
+  "label": "Columbus Ave & Broadway",
+  "nbhd": "North Beach",
+  "lat": 37.79787,
+  "lon": -122.40669,
+  "kind": "love",
+  "w": 2,
+  "quote": "Most bars and foot traffic: Columbus & Broadway",
+  "src": "r/sanfrancisco intersections with most bars"
+ },
+ {
+  "label": "Hyde St & Union St",
+  "nbhd": "Russian Hill",
+  "lat": 37.79921,
+  "lon": -122.41907,
+  "kind": "love",
+  "w": 3,
+  "quote": "Telegraph Hill / North Beach, Russian Hill, Hyde Street in Nob Hill are most picturesque and...",
+  "src": "r/sanfrancisco couple in their 20s"
+ },
+ {
+  "label": "Polk St & Green St",
+  "nbhd": "Russian Hill",
+  "lat": 37.79783,
+  "lon": -122.42217,
+  "kind": "love",
+  "w": 5,
+  "quote": "Polk in Russian Hill is still very much alive; great walkability, dining and nightlife, generally safe",
+  "src": "r/sanfrancisco, r/SFBayHousing"
+ },
+ {
+  "label": "Polk St & Broadway",
+  "nbhd": "Russian Hill",
+  "lat": 37.79595,
+  "lon": -122.42179,
+  "kind": "love",
+  "w": 2,
+  "quote": "Lots of sunshine and life (but also noise). Great walkability, great dining and nightlife",
+  "src": "r/SFBayHousing Polk and Broadway"
+ },
+ {
+  "label": "Polk St & Sacramento St",
+  "nbhd": "Nob Hill",
+  "lat": 37.79151,
+  "lon": -122.42089,
+  "kind": "love",
+  "w": 2,
+  "quote": "Fun area to walk around, great restaurants, central to downtown. Really enjoyed living there",
+  "src": "r/AskSF Polk and Sacramento"
+ },
+ {
+  "label": "Macondray Lane",
+  "nbhd": "Russian Hill",
+  "lat": 37.79937,
+  "lon": -122.41404,
+  "kind": "love",
+  "w": 1,
+  "quote": "Macondray is serene",
+  "src": "r/AskSF cute quiet alleyways"
+ },
+ {
+  "label": "Hayes St & Gough St",
+  "nbhd": "Hayes Valley",
+  "lat": 37.77689,
+  "lon": -122.423,
+  "kind": "love",
+  "w": 2,
+  "quote": "Most bars and foot traffic: Hayes/Gough",
+  "src": "r/sanfrancisco intersections with most bars"
+ },
+ {
+  "label": "Haight St & Fillmore St (Lower Haight)",
+  "nbhd": "Hayes Valley",
+  "lat": 37.77211,
+  "lon": -122.43046,
+  "kind": "love",
+  "w": 6,
+  "quote": "Lower Haight is easily the best neighborhood in the city. Lower-key grungy feel, dive bars between...",
+  "src": "r/sanfrancisco Lower Haight; r/AskSF 34F recs"
+ },
+ {
+  "label": "Church St & Market St (Duboce Triangle)",
+  "nbhd": "Castro/Upper Market",
+  "lat": 37.7675,
+  "lon": -122.42897,
+  "kind": "love",
+  "w": 6,
+  "quote": "Duboce is quiet but pretty and really its own unique place; Duboce Park is a great...",
+  "src": "r/AskSF Hayes Valley / Lower Haight / Duboce"
+ },
+ {
+  "label": "Duboce Park",
+  "nbhd": "Castro/Upper Market",
+  "lat": 37.76911,
+  "lon": -122.43492,
+  "kind": "love",
+  "w": 2,
+  "quote": "Duboce Park: good balance of city and residential quaintness",
+  "src": "r/sanfrancisco Residents of SF favorite neighborhood"
+ },
+ {
+  "label": "Castro St & 18th St",
+  "nbhd": "Castro/Upper Market",
+  "lat": 37.76089,
+  "lon": -122.43501,
+  "kind": "love",
+  "w": 6,
+  "quote": "The Castro is sunny; clean, polite enough, and boozy; easy commute to FiDi; side streets quiet...",
+  "src": "r/AskSF, r/sanfrancisco"
+ },
+ {
+  "label": "Divisadero St & Grove St (NoPa)",
+  "nbhd": "Western Addition",
+  "lat": 37.77594,
+  "lon": -122.43801,
+  "kind": "love",
+  "w": 8,
+  "quote": "I love the Divisadero corridor/NoPa/Alamo Square: central, easy to get around, great walkability. 'Lived here several...",
+  "src": "r/sanfrancisco, r/AskSF, r/SFbitcheswithtaste"
+ },
+ {
+  "label": "Page St & Divisadero St",
+  "nbhd": "Western Addition",
+  "lat": 37.77221,
+  "lon": -122.43725,
+  "kind": "love",
+  "w": 2,
+  "quote": "Page bar at Page and Divis: live music and good vibes; summer pop-ups",
+  "src": "r/AskSF favorite street"
+ },
+ {
+  "label": "Haight St & Pierce St",
+  "nbhd": "Western Addition",
+  "lat": 37.7717,
+  "lon": -122.43375,
+  "kind": "love",
+  "w": 1,
+  "quote": "Lived at Haight and Pierce for 17 years and can't imagine living anywhere else",
+  "src": "r/sanfrancisco Haight @ Divisadero"
+ },
+ {
+  "label": "Alamo Square",
+  "nbhd": "Western Addition",
+  "lat": 37.77563,
+  "lon": -122.43286,
+  "kind": "love",
+  "w": 3,
+  "quote": "Alamo Square: good views, close to the park; walkable to Painted Ladies",
+  "src": "r/AskSF best neighborhood to live"
+ },
+ {
+  "label": "Panhandle",
+  "nbhd": "Western Addition",
+  "lat": 37.7728,
+  "lon": -122.44752,
+  "kind": "love",
+  "w": 2,
+  "quote": "Panhandle has to be miles better for dogs; NoPa near the Panhandle",
+  "src": "r/AskSF Mission or Panhandle for dogs"
+ },
+ {
+  "label": "Haight St & Masonic Ave",
+  "nbhd": "Haight Ashbury",
+  "lat": 37.77022,
+  "lon": -122.44535,
+  "kind": "love",
+  "w": 3,
+  "quote": "Underrated: Upper Haight; incredibly walkable, bikeable, close to transit and some nightlife. (Some say Haight St...",
+  "src": "r/AskSF new grad safe areas; r/AskSF NOPA polk gulch Haight"
+ },
+ {
+  "label": "Carl St & Cole St (Cole Valley)",
+  "nbhd": "Haight Ashbury",
+  "lat": 37.76581,
+  "lon": -122.44998,
+  "kind": "love",
+  "w": 10,
+  "quote": "Cole Valley is a gem of a neighborhood. Quiet, safe, village strip a few blocks long...",
+  "src": "r/AskSF, r/SFbitcheswithtaste, Quora"
+ },
+ {
+  "label": "Stanyan St & Beulah St (Kezar)",
+  "nbhd": "Haight Ashbury",
+  "lat": 37.76731,
+  "lon": -122.45318,
+  "kind": "love",
+  "w": 1,
+  "quote": "Cole Valley condo near Stanyan & Beulah: you will likely love living there",
+  "src": "r/AskSF Cole Valley Condo"
+ },
+ {
+  "label": "Fillmore St & Clay St",
+  "nbhd": "Pacific Heights",
+  "lat": 37.79072,
+  "lon": -122.43422,
+  "kind": "love",
+  "w": 6,
+  "quote": "Walk Fillmore Street from Geary to Broadway; Pac Heights is lively between Fillmore and Union; quiet...",
+  "src": "r/AskSF Pac heights info; pros and cons of Pac Heights"
+ },
+ {
+  "label": "Union St & Laguna St (Cow Hollow)",
+  "nbhd": "Marina",
+  "lat": 37.79772,
+  "lon": -122.43058,
+  "kind": "love",
+  "w": 4,
+  "quote": "Most bars and foot traffic: Union/Webster; check out Union/Cow Hollow",
+  "src": "r/sanfrancisco; r/AskSF 2025 recs"
+ },
+ {
+  "label": "Chestnut St & Fillmore St",
+  "nbhd": "Marina",
+  "lat": 37.80082,
+  "lon": -122.43626,
+  "kind": "love",
+  "w": 6,
+  "quote": "Marina: food is excellent, bars are great, people always in a good mood; super clean and...",
+  "src": "r/sanfrancisco Marina threads; r/AskSF 22yo"
+ },
+ {
+  "label": "Post St & Buchanan St (Japantown)",
+  "nbhd": "Japantown",
+  "lat": 37.78558,
+  "lon": -122.42981,
+  "kind": "love",
+  "w": 2,
+  "quote": "Japantown is right there; walkable to Fillmore and Polk",
+  "src": "r/AskSF Pac heights info"
+ },
+ {
+  "label": "Clement St & 6th Ave",
+  "nbhd": "Inner Richmond",
+  "lat": 37.78295,
+  "lon": -122.46444,
+  "kind": "love",
+  "w": 10,
+  "quote": "Best street: Clement for wonderful, somewhat affordable restaurants and bars. 'I flipping LOVE the Inner Richmond...",
+  "src": "r/sanfrancisco best and worst streets; r/AskSF Richmond threads"
+ },
+ {
+  "label": "Arguello Blvd & Clement St",
+  "nbhd": "Inner Richmond",
+  "lat": 37.7832,
+  "lon": -122.45903,
+  "kind": "love",
+  "w": 2,
+  "quote": "I love Arguello! Perfect entrance to Golden Gate Park and the Presidio. Arsicault, Arguello Market, Velo...",
+  "src": "r/AskSF favorite street"
+ },
+ {
+  "label": "Lake St & 8th Ave",
+  "nbhd": "Inner Richmond",
+  "lat": 37.78658,
+  "lon": -122.46685,
+  "kind": "love",
+  "w": 2,
+  "quote": "Top answer: Lake is one of my favorite streets",
+  "src": "r/AskSF most beautiful streets"
+ },
+ {
+  "label": "Balboa St & 38th Ave",
+  "nbhd": "Outer Richmond",
+  "lat": 37.77567,
+  "lon": -122.4984,
+  "kind": "love",
+  "w": 5,
+  "quote": "Outer Richmond: 2 minutes from the beach, 1 from Sutro Park, 3 from Golden Gate Park...",
+  "src": "r/sanfrancisco favorite neighborhood (top answer twice); r/AskSF"
+ },
+ {
+  "label": "20th Ave & Fulton St",
+  "nbhd": "Outer Richmond",
+  "lat": 37.77282,
+  "lon": -122.47885,
+  "kind": "love",
+  "w": 1,
+  "quote": "Used to live on 20th and Fulton, very very safe area (families, elderly, residential)",
+  "src": "r/sanfrancisco which neighborhood is safer"
+ },
+ {
+  "label": "9th Ave & Irving St",
+  "nbhd": "Inner Sunset",
+  "lat": 37.76405,
+  "lon": -122.46633,
+  "kind": "love",
+  "w": 10,
+  "quote": "9th and Irving always has a good vibe and is right next to GGP. 'Inner Sunset...",
+  "src": "r/sanfrancisco favorite intersection; r/AskSF Inner Sunset threads"
+ },
+ {
+  "label": "20th Ave & Irving St",
+  "nbhd": "Inner Sunset",
+  "lat": 37.76352,
+  "lon": -122.47822,
+  "kind": "love",
+  "w": 2,
+  "quote": "20th and Irving: good spot for neighborhood shopping and a lot of my favorite food places...",
+  "src": "r/AskSF; r/sanfrancisco Irving cooler than Clement"
+ },
+ {
+  "label": "Judah St & 46th Ave",
+  "nbhd": "Sunset/Parkside",
+  "lat": 37.76043,
+  "lon": -122.50594,
+  "kind": "love",
+  "w": 5,
+  "quote": "Outer Sunset: scenic and quiet, families and surfers; cool spots around Noriega, Judah and Irving; 'Sunset...",
+  "src": "r/sanfrancisco Judah St; r/bayarea"
+ },
+ {
+  "label": "Noriega St & 45th Ave",
+  "nbhd": "Sunset/Parkside",
+  "lat": 37.75302,
+  "lon": -122.50435,
+  "kind": "love",
+  "w": 2,
+  "quote": "The cool spots in Outer Sunset are located around blocks of Noriega, Judah and Irving",
+  "src": "r/sanfrancisco Outer Sunset"
+ },
+ {
+  "label": "42nd Ave & Irving St",
+  "nbhd": "Sunset/Parkside",
+  "lat": 37.76248,
+  "lon": -122.50179,
+  "kind": "love",
+  "w": 1,
+  "quote": "42nd and Irving: old school, park, and beach within sight",
+  "src": "r/sanfrancisco readers' choice beautiful streets"
+ },
+ {
+  "label": "Stern Grove",
+  "nbhd": "Sunset/Parkside",
+  "lat": 37.73464,
+  "lon": -122.47514,
+  "kind": "love",
+  "w": 1,
+  "quote": "Stern Grove is the best dog park in the city, off leash and enclosed",
+  "src": "r/AskSF dog friendly neighborhoods"
+ },
+ {
+  "label": "West Portal Ave & Vicente St",
+  "nbhd": "West of Twin Peaks",
+  "lat": 37.73973,
+  "lon": -122.46701,
+  "kind": "love",
+  "w": 6,
+  "quote": "I love West Portal. Very small-town feel in an already small town. Served by many streetcar...",
+  "src": "r/AskSF, r/sanfrancisco West Portal threads"
+ },
+ {
+  "label": "Diamond St & Chenery St (Glen Park)",
+  "nbhd": "Glen Park",
+  "lat": 37.73451,
+  "lon": -122.43389,
+  "kind": "love",
+  "w": 9,
+  "quote": "Born and raised in the city, by far my favorite neighborhood is Glen Park. Village-like identity...",
+  "src": "r/sanfrancisco most underrated (top answer); r/AskSF"
+ },
+ {
+  "label": "24th St & Castro St (Noe Valley)",
+  "nbhd": "Noe Valley",
+  "lat": 37.7513,
+  "lon": -122.43411,
+  "kind": "love",
+  "w": 9,
+  "quote": "Noe Valley: very walkable, quiet, safe, gyms, Whole Foods; sunny, quaint; 'the only neighborhood I'd raise...",
+  "src": "r/AskSF quiet+safe; r/AskSF young family; Blind"
+ },
+ {
+  "label": "Sanchez Slow Street",
+  "nbhd": "Noe Valley",
+  "lat": 37.75157,
+  "lon": -122.42967,
+  "kind": "love",
+  "w": 1,
+  "quote": "Gorgeous slow Sanchez St; beautiful Victorian-lined streets",
+  "src": "r/BayAreaRealEstate LOVE Noe Valley"
+ },
+ {
+  "label": "Fair Oaks St",
+  "nbhd": "Mission",
+  "lat": 37.7535,
+  "lon": -122.42415,
+  "kind": "love",
+  "w": 1,
+  "quote": "Fair Oaks in Mission/Noe Valley: a beautiful mini historic district",
+  "src": "r/AskSF SF native streets"
+ },
+ {
+  "label": "Valencia St & 18th St",
+  "nbhd": "Mission",
+  "lat": 37.7617,
+  "lon": -122.4216,
+  "kind": "love",
+  "w": 9,
+  "quote": "Valencia is the restaurant/bar street, roughly 16th to 24th; 'I always love walking from the Castro...",
+  "src": "r/AskSF cool areas to browse; r/sanfrancisco"
+ },
+ {
+  "label": "Dolores Park (Dolores & 19th)",
+  "nbhd": "Mission",
+  "lat": 37.75983,
+  "lon": -122.42594,
+  "kind": "love",
+  "w": 4,
+  "quote": "Sunny days in Dolores Park are some of the happiest moments in life; the Dolores Park...",
+  "src": "Quora; r/sanfrancisco intersections"
+ },
+ {
+  "label": "Valencia St & 24th St",
+  "nbhd": "Mission",
+  "lat": 37.75211,
+  "lon": -122.42067,
+  "kind": "love",
+  "w": 3,
+  "quote": "Live south of 18th St; 24th/Valencia studio 'will not pay off to wait'; Cesar Chavez &...",
+  "src": "r/AskSF Mission threads"
+ },
+ {
+  "label": "Mission St & 24th St",
+  "nbhd": "Mission",
+  "lat": 37.75224,
+  "lon": -122.41846,
+  "kind": "love",
+  "w": 2,
+  "quote": "Don't avoid the Mission; it is the cultural heartbeat of San Francisco",
+  "src": "r/AskSF unsafe areas to avoid (top answer)"
+ },
+ {
+  "label": "16th St between Mission & Valencia",
+  "nbhd": "Mission",
+  "lat": 37.76492,
+  "lon": -122.42191,
+  "kind": "love",
+  "w": 1,
+  "quote": "I met my husband jaywalking on 16th st between Mission and Valencia",
+  "src": "r/sanfrancisco Intersections"
+ },
+ {
+  "label": "Cortland Ave & Bocana St (Bernal)",
+  "nbhd": "Bernal Heights",
+  "lat": 37.7393,
+  "lon": -122.4186,
+  "kind": "love",
+  "w": 7,
+  "quote": "Cortland is a cute little Main Street; Bernal is rad and tourists never go there; 'Bernal...",
+  "src": "r/AskSF, r/SFbitcheswithtaste, r/SanFranciscoSecrets"
+ },
+ {
+  "label": "18th St & Connecticut St (Potrero Hill)",
+  "nbhd": "Potrero Hill",
+  "lat": 37.76252,
+  "lon": -122.3975,
+  "kind": "love",
+  "w": 8,
+  "quote": "'Potrero Hill or die' people; residential vibes, one of the warmer and sunnier neighborhoods; amazing downtown...",
+  "src": "r/sanfrancisco ride-or-die; r/AskSF Tell me about Potrero Hill"
+ },
+ {
+  "label": "3rd St & 22nd St (Dogpatch)",
+  "nbhd": "Potrero Hill",
+  "lat": 37.75794,
+  "lon": -122.38833,
+  "kind": "love",
+  "w": 8,
+  "quote": "Dogpatch: great views, easy parking, feels safe, close to Caltrain and freeways; flat so you can...",
+  "src": "r/AskSF, r/sanfrancisco Dogpatch threads; Blind"
+ },
+ {
+  "label": "Crane Cove Park",
+  "nbhd": "Potrero Hill",
+  "lat": 37.76183,
+  "lon": -122.38769,
+  "kind": "love",
+  "w": 1,
+  "quote": "Crane Cove park, a few dog parks, DogPile boarding; perfect neighborhood for us",
+  "src": "r/AskSF golden retriever"
+ },
+ {
+  "label": "South Park",
+  "nbhd": "Financial District/South Beach",
+  "lat": 37.78247,
+  "lon": -122.39288,
+  "kind": "love",
+  "w": 1,
+  "quote": "South Park: easy to overlook, right next to SoMa and downtown",
+  "src": "r/sanfrancisco most underrated"
+ },
+ {
+  "label": "Folsom St & 8th St",
+  "nbhd": "South of Market",
+  "lat": 37.77499,
+  "lon": -122.41008,
+  "kind": "love",
+  "w": 1,
+  "quote": "Mine is Folsom and 8th: F8, Cat Club, El Capitan, Anton's Pizza",
+  "src": "r/sanfrancisco favorite intersection"
+ },
+ {
+  "label": "Folsom St & 11th St",
+  "nbhd": "South of Market",
+  "lat": 37.77186,
+  "lon": -122.41405,
+  "kind": "love",
+  "w": 1,
+  "quote": "Most bars and foot traffic: Folsom & 11th",
+  "src": "r/sanfrancisco intersections with most bars"
+ },
+ {
+  "label": "Grant Ave & Clay St (Chinatown)",
+  "nbhd": "Chinatown",
+  "lat": 37.79427,
+  "lon": -122.40632,
+  "kind": "love",
+  "w": 2,
+  "quote": "Chinatown super close and fun; overall pretty quiet and safe (car break-ins rampant)",
+  "src": "r/AskSF New to SF; r/sanfrancisco Chinatown/Nob Hill"
+ },
+ {
+  "label": "Ocean Ave & Faxon Ave (Ingleside)",
+  "nbhd": "Oceanview/Merced/Ingleside",
+  "lat": 37.72475,
+  "lon": -122.46007,
+  "kind": "love",
+  "w": 1,
+  "quote": "Check out Beep's Burgers on Ocean Avenue",
+  "src": "r/sanfrancisco streets/blocks to explore"
+ },
+ {
+  "label": "Mission St & Excelsior Ave",
+  "nbhd": "Excelsior",
+  "lat": 37.72624,
+  "lon": -122.43364,
+  "kind": "love",
+  "w": 2,
+  "quote": "Excelsior Coffee (ube desserts), Glaze Donuts, Do Eat roast duck; Outer Mission/Excelsior border: 'We love it...",
+  "src": "r/sanfrancisco Excelsior threads"
+ },
+ {
+  "label": "Portola Dr at Clipper & Burnett",
+  "nbhd": "Twin Peaks",
+  "lat": 37.74703,
+  "lon": -122.44488,
+  "kind": "love",
+  "w": 1,
+  "quote": "Driving northeast on Portola right after Clipper and Burnett: the view",
+  "src": "r/AskSF random intersections"
+ },
+ {
+  "label": "Twin Peaks summit",
+  "nbhd": "Twin Peaks",
+  "lat": 37.75408,
+  "lon": -122.44729,
+  "kind": "love",
+  "w": 2,
+  "quote": "Twin Peaks park for sunrise and sunset; so quiet and peaceful",
+  "src": "r/sanfrancisco; r/AskSF quiet neighborhoods"
+ },
+ {
+  "label": "Turk St & Taylor St (Tenderloin)",
+  "nbhd": "Tenderloin",
+  "lat": 37.78322,
+  "lon": -122.41078,
+  "kind": "watch",
+  "w": 8,
+  "quote": "Avoid the block from Polk to Jones and McAllister to O'Farrell; Turk and Eddy are definitely...",
+  "src": "r/sanfrancisco worst streets in the Tenderloin"
+ },
+ {
+  "label": "6th St & Mission St",
+  "nbhd": "South of Market",
+  "lat": 37.78098,
+  "lon": -122.40872,
+  "kind": "watch",
+  "w": 4,
+  "quote": "Sixth St between Market and Harrison; avoid the area around Sixth and Mission",
+  "src": "r/sanfrancisco streets to avoid; Quora"
+ },
+ {
+  "label": "7th St & Howard St",
+  "nbhd": "South of Market",
+  "lat": 37.77798,
+  "lon": -122.40939,
+  "kind": "watch",
+  "w": 2,
+  "quote": "7th and Howard is definitely adjacent to really gritty stuff",
+  "src": "r/sanfrancisco Is SOMA as bad as people say"
+ },
+ {
+  "label": "16th St & Mission St (BART)",
+  "nbhd": "Mission",
+  "lat": 37.76506,
+  "lon": -122.4197,
+  "kind": "watch",
+  "w": 4,
+  "quote": "Avoid a ~2 block radius around the 16th St BART; parts like 16th St and Capp...",
+  "src": "r/AskSF Mission threads; r/SFBayHousing"
+ },
+ {
+  "label": "Van Ness Ave & Geary Blvd",
+  "nbhd": "Tenderloin",
+  "lat": 37.7857,
+  "lon": -122.42138,
+  "kind": "watch",
+  "w": 3,
+  "quote": "Avoid the triangle formed by Geary, Van Ness and Market; the further from Van Ness the...",
+  "src": "r/sanfrancisco no-go area; r/AskSF moving from NYC"
+ },
+ {
+  "label": "Fillmore St & Geary Blvd (Lower Fillmore)",
+  "nbhd": "Western Addition",
+  "lat": 37.78437,
+  "lon": -122.43294,
+  "kind": "watch",
+  "w": 2,
+  "quote": "Three blocks north it's really nice, but in that three block radius it's pretty sketchy",
+  "src": "r/sanfrancisco Living Near the Fillmore"
+ },
+ {
+  "label": "Oak St (freeway feeder)",
+  "nbhd": "Hayes Valley",
+  "lat": 37.77483,
+  "lon": -122.42416,
+  "kind": "watch",
+  "w": 2,
+  "quote": "Oak is basically a highway: one way, multiple lanes; livable but loud on the last block...",
+  "src": "r/AskSF Alamo Sq vs Panhandle"
+ },
+ {
+  "label": "Potrero Ave & 16th St",
+  "nbhd": "Mission",
+  "lat": 37.76578,
+  "lon": -122.40757,
+  "kind": "watch",
+  "w": 1,
+  "quote": "Safety / livability question near Potrero Ave & 16th St (gritty edge of Mission/Potrero)",
+  "src": "r/AskSF"
+ },
+ {
+  "label": "Filbert Steps (Telegraph Hill)",
+  "nbhd": "North Beach",
+  "lat": 37.8021,
+  "lon": -122.4042,
+  "kind": "love",
+  "w": 3,
+  "quote": "Telegraph Hill: base of Coit Tower, super quiet up the hill, little streets with very little...",
+  "src": "r/AskSF Moving to sf looking for quiet"
+ },
+ {
+  "label": "Hayes St & Octavia Blvd",
+  "nbhd": "Hayes Valley",
+  "lat": 37.77625,
+  "lon": -122.42405,
+  "kind": "love",
+  "w": 9,
+  "quote": "Hayes Street through Hayes Valley is very quaint, then Alamo Square, the Panhandle, Golden Gate Park...",
+  "src": "r/AskSF favorite street; r/sanfrancisco singles in 30s"
+ },
+ {
+  "label": "Saturn St & Vulcan Stairway",
+  "nbhd": "Castro/Upper Market",
+  "lat": 37.7622,
+  "lon": -122.4397,
+  "kind": "love",
+  "w": 2,
+  "quote": "Saturn st and Vulcan stairway. I often see our wild parrot friends there",
+  "src": "r/AskSF cute quiet alleyways"
+ },
+ {
+  "label": "El Camino Del Mar (Sea Cliff)",
+  "nbhd": "Seacliff",
+  "lat": 37.7875,
+  "lon": -122.492,
+  "kind": "love",
+  "w": 1,
+  "quote": "I'll start with the lovely El Camino Del Mar",
+  "src": "r/AskSF SF native streets"
+ },
+ {
+  "label": "Lands End",
+  "nbhd": "Lincoln Park",
+  "lat": 37.7805,
+  "lon": -122.5111,
+  "kind": "love",
+  "w": 2,
+  "quote": "Where to go to romanticize the city: Lands End",
+  "src": "r/sanfrancisco (181 answers, top answer)"
+ },
+ {
+  "label": "Ferry Building / Embarcadero",
+  "nbhd": "Financial District/South Beach",
+  "lat": 37.7955,
+  "lon": -122.3937,
+  "kind": "love",
+  "w": 3,
+  "quote": "Embarcadero at night: great view of the Bay Bridge lit up; amazing sunset views from Rincon...",
+  "src": "r/sanfrancisco favorite street to walk"
+ }
+]

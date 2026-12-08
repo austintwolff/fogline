@@ -1,0 +1,330 @@
+{
+ "Western Addition": {
+  "area_km2": 1.5,
+  "park_400m_pct": 90.5,
+  "park_share_pct": 5.8,
+  "food": 39,
+  "grocery": 4,
+  "gym": 3
+ },
+ "West of Twin Peaks": {
+  "area_km2": 7.88,
+  "park_400m_pct": 82.1,
+  "park_share_pct": 4.1,
+  "food": 82,
+  "grocery": 13,
+  "gym": 6
+ },
+ "Visitacion Valley": {
+  "area_km2": 1.58,
+  "park_400m_pct": 96.8,
+  "park_share_pct": 2.9,
+  "food": 1,
+  "grocery": 1,
+  "gym": 0
+ },
+ "Twin Peaks": {
+  "area_km2": 1.71,
+  "park_400m_pct": 99.8,
+  "park_share_pct": 20.6,
+  "food": 0,
+  "grocery": 0,
+  "gym": 0
+ },
+ "South of Market": {
+  "area_km2": 2.28,
+  "park_400m_pct": 67.6,
+  "park_share_pct": 0.6,
+  "food": 124,
+  "grocery": 11,
+  "gym": 13
+ },
+ "Treasure Island": {
+  "area_km2": 2.29,
+  "park_400m_pct": 58.5,
+  "park_share_pct": 5.0,
+  "food": 6,
+  "grocery": 1,
+  "gym": 1
+ },
+ "Presidio Heights": {
+  "area_km2": 1.3,
+  "park_400m_pct": 90.5,
+  "park_share_pct": 0.7,
+  "food": 18,
+  "grocery": 4,
+  "gym": 2
+ },
+ "Presidio": {
+  "area_km2": 6.1,
+  "park_400m_pct": 100.0,
+  "park_share_pct": 100.0,
+  "food": 9,
+  "grocery": 0,
+  "gym": 0
+ },
+ "Potrero Hill": {
+  "area_km2": 2.93,
+  "park_400m_pct": 96.8,
+  "park_share_pct": 4.8,
+  "food": 57,
+  "grocery": 3,
+  "gym": 1
+ },
+ "Portola": {
+  "area_km2": 2.13,
+  "park_400m_pct": 77.2,
+  "park_share_pct": 1.0,
+  "food": 22,
+  "grocery": 5,
+  "gym": 0
+ },
+ "Pacific Heights": {
+  "area_km2": 2.05,
+  "park_400m_pct": 98.4,
+  "park_share_pct": 4.8,
+  "food": 48,
+  "grocery": 5,
+  "gym": 0
+ },
+ "Outer Richmond": {
+  "area_km2": 4.62,
+  "park_400m_pct": 92.4,
+  "park_share_pct": 4.9,
+  "food": 132,
+  "grocery": 13,
+  "gym": 7
+ },
+ "Outer Mission": {
+  "area_km2": 2.59,
+  "park_400m_pct": 62.6,
+  "park_share_pct": 4.6,
+  "food": 19,
+  "grocery": 3,
+  "gym": 0
+ },
+ "Sunset/Parkside": {
+  "area_km2": 10.9,
+  "park_400m_pct": 92.9,
+  "park_share_pct": 10.1,
+  "food": 164,
+  "grocery": 21,
+  "gym": 2
+ },
+ "Oceanview/Merced/Ingleside": {
+  "area_km2": 2.71,
+  "park_400m_pct": 83.3,
+  "park_share_pct": 5.6,
+  "food": 9,
+  "grocery": 2,
+  "gym": 0
+ },
+ "North Beach": {
+  "area_km2": 1.29,
+  "park_400m_pct": 89.2,
+  "park_share_pct": 3.6,
+  "food": 132,
+  "grocery": 12,
+  "gym": 3
+ },
+ "Noe Valley": {
+  "area_km2": 2.52,
+  "park_400m_pct": 77.9,
+  "park_share_pct": 2.4,
+  "food": 56,
+  "grocery": 6,
+  "gym": 12
+ },
+ "Lone Mountain/USF": {
+  "area_km2": 1.49,
+  "park_400m_pct": 92.9,
+  "park_share_pct": 2.0,
+  "food": 26,
+  "grocery": 4,
+  "gym": 3
+ },
+ "Lincoln Park": {
+  "area_km2": 1.02,
+  "park_400m_pct": 100.0,
+  "park_share_pct": 100.0,
+  "food": 2,
+  "grocery": 0,
+  "gym": 0
+ },
+ "Seacliff": {
+  "area_km2": 0.55,
+  "park_400m_pct": 99.0,
+  "park_share_pct": 1.1,
+  "food": 0,
+  "grocery": 0,
+  "gym": 0
+ },
+ "Nob Hill": {
+  "area_km2": 1.05,
+  "park_400m_pct": 75.7,
+  "park_share_pct": 1.0,
+  "food": 133,
+  "grocery": 8,
+  "gym": 8
+ },
+ "Mission Bay": {
+  "area_km2": 2.1,
+  "park_400m_pct": 95.6,
+  "park_share_pct": 8.1,
+  "food": 62,
+  "grocery": 3,
+  "gym": 11
+ },
+ "Mission": {
+  "area_km2": 4.85,
+  "park_400m_pct": 73.1,
+  "park_share_pct": 1.7,
+  "food": 377,
+  "grocery": 48,
+  "gym": 16
+ },
+ "Russian Hill": {
+  "area_km2": 1.27,
+  "park_400m_pct": 99.6,
+  "park_share_pct": 5.5,
+  "food": 92,
+  "grocery": 3,
+  "gym": 4
+ },
+ "Marina": {
+  "area_km2": 2.64,
+  "park_400m_pct": 84.7,
+  "park_share_pct": 20.3,
+  "food": 111,
+  "grocery": 8,
+  "gym": 6
+ },
+ "Lakeshore": {
+  "area_km2": 7.42,
+  "park_400m_pct": 95.4,
+  "park_share_pct": 51.1,
+  "food": 30,
+  "grocery": 2,
+  "gym": 2
+ },
+ "Tenderloin": {
+  "area_km2": 1.01,
+  "park_400m_pct": 95.8,
+  "park_share_pct": 2.7,
+  "food": 209,
+  "grocery": 3,
+  "gym": 1
+ },
+ "McLaren Park": {
+  "area_km2": 1.59,
+  "park_400m_pct": 100.0,
+  "park_share_pct": 100.0,
+  "food": 0,
+  "grocery": 0,
+  "gym": 0
+ },
+ "Japantown": {
+  "area_km2": 0.31,
+  "park_400m_pct": 87.9,
+  "park_share_pct": 5.1,
+  "food": 52,
+  "grocery": 4,
+  "gym": 2
+ },
+ "Inner Sunset": {
+  "area_km2": 3.67,
+  "park_400m_pct": 98.0,
+  "park_share_pct": 14.0,
+  "food": 96,
+  "grocery": 6,
+  "gym": 5
+ },
+ "Hayes Valley": {
+  "area_km2": 1.26,
+  "park_400m_pct": 94.7,
+  "park_share_pct": 4.7,
+  "food": 108,
+  "grocery": 9,
+  "gym": 10
+ },
+ "Haight Ashbury": {
+  "area_km2": 1.44,
+  "park_400m_pct": 100.0,
+  "park_share_pct": 12.5,
+  "food": 68,
+  "grocery": 7,
+  "gym": 8
+ },
+ "Golden Gate Park": {
+  "area_km2": 4.45,
+  "park_400m_pct": 100.0,
+  "park_share_pct": 100.0,
+  "food": 8,
+  "grocery": 0,
+  "gym": 0
+ },
+ "Inner Richmond": {
+  "area_km2": 1.92,
+  "park_400m_pct": 88.7,
+  "park_share_pct": 5.9,
+  "food": 112,
+  "grocery": 14,
+  "gym": 4
+ },
+ "Glen Park": {
+  "area_km2": 1.72,
+  "park_400m_pct": 100.0,
+  "park_share_pct": 22.5,
+  "food": 16,
+  "grocery": 3,
+  "gym": 3
+ },
+ "Financial District/South Beach": {
+  "area_km2": 2.9,
+  "park_400m_pct": 99.8,
+  "park_share_pct": 5.1,
+  "food": 355,
+  "grocery": 15,
+  "gym": 17
+ },
+ "Excelsior": {
+  "area_km2": 3.59,
+  "park_400m_pct": 74.3,
+  "park_share_pct": 7.0,
+  "food": 24,
+  "grocery": 5,
+  "gym": 0
+ },
+ "Chinatown": {
+  "area_km2": 0.58,
+  "park_400m_pct": 100.0,
+  "park_share_pct": 1.9,
+  "food": 200,
+  "grocery": 35,
+  "gym": 0
+ },
+ "Castro/Upper Market": {
+  "area_km2": 2.21,
+  "park_400m_pct": 93.2,
+  "park_share_pct": 6.4,
+  "food": 92,
+  "grocery": 10,
+  "gym": 8
+ },
+ "Bernal Heights": {
+  "area_km2": 2.78,
+  "park_400m_pct": 91.5,
+  "park_share_pct": 8.5,
+  "food": 81,
+  "grocery": 9,
+  "gym": 5
+ },
+ "Bayview Hunters Point": {
+  "area_km2": 13.33,
+  "park_400m_pct": 78.5,
+  "park_share_pct": 11.9,
+  "food": 32,
+  "grocery": 5,
+  "gym": 0
+ }
+}

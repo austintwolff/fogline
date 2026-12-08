@@ -1,0 +1,184 @@
+[
+ {
+  "label": "Valencia St & 18th St",
+  "nbhd": "Mission",
+  "lat": 37.7617,
+  "lon": -122.4216,
+  "desc": "Restaurants, bars, bookstores; Dolores Park two blocks away. The default 'cool street' answer."
+ },
+ {
+  "label": "Mission St & 24th St",
+  "nbhd": "Mission",
+  "lat": 37.75224,
+  "lon": -122.41846,
+  "desc": "Latino cultural corridor: taquerias, murals, bakeries, 24th St BART."
+ },
+ {
+  "label": "Clement St & 6th Ave",
+  "nbhd": "Inner Richmond",
+  "lat": 37.78295,
+  "lon": -122.46444,
+  "desc": "'Second Chinatown': dim sum, Burmese, Green Apple Books, cheap great food."
+ },
+ {
+  "label": "Chestnut St & Fillmore St",
+  "nbhd": "Marina",
+  "lat": 37.80082,
+  "lon": -122.43626,
+  "desc": "Brunch, fitness studios, bars; young-professional nightlife hub."
+ },
+ {
+  "label": "Divisadero St & Grove St",
+  "nbhd": "Western Addition",
+  "lat": 37.77594,
+  "lon": -122.43801,
+  "desc": "NoPa: restaurants, bars, Alamo Square around the corner."
+ },
+ {
+  "label": "Fillmore St & Clay St",
+  "nbhd": "Pacific Heights",
+  "lat": 37.79072,
+  "lon": -122.43422,
+  "desc": "Upper Fillmore: upscale shops, cafes, quiet tree-lined blocks."
+ },
+ {
+  "label": "Polk St & Green St",
+  "nbhd": "Russian Hill",
+  "lat": 37.79783,
+  "lon": -122.42217,
+  "desc": "Polk Gulch / Russian Hill: neighborhood bars, bakeries, Swensen's."
+ },
+ {
+  "label": "Union St & Laguna St",
+  "nbhd": "Marina",
+  "lat": 37.79772,
+  "lon": -122.43058,
+  "desc": "Cow Hollow: boutiques, brunch spots, sunny side streets."
+ },
+ {
+  "label": "24th St & Castro St",
+  "nbhd": "Noe Valley",
+  "lat": 37.7513,
+  "lon": -122.43411,
+  "desc": "Noe Valley main street: cafes, stroller-friendly, Saturday farmers market."
+ },
+ {
+  "label": "Castro St & 18th St",
+  "nbhd": "Castro/Upper Market",
+  "lat": 37.76089,
+  "lon": -122.43501,
+  "desc": "Castro: nightlife, Castro Theatre, sunny and lively."
+ },
+ {
+  "label": "Columbus Ave & Grant Ave",
+  "nbhd": "North Beach",
+  "lat": 37.79823,
+  "lon": -122.40721,
+  "desc": "North Beach: Italian cafes, City Lights, Washington Square."
+ },
+ {
+  "label": "Haight St & Masonic Ave",
+  "nbhd": "Haight Ashbury",
+  "lat": 37.77022,
+  "lon": -122.44535,
+  "desc": "Upper Haight: vintage, record stores, Golden Gate Park at the end of the street."
+ },
+ {
+  "label": "Cortland Ave & Bocana St",
+  "nbhd": "Bernal Heights",
+  "lat": 37.7393,
+  "lon": -122.4186,
+  "desc": "Bernal village: small-town feel, sunny, Bernal Hill views."
+ },
+ {
+  "label": "18th St & Connecticut St",
+  "nbhd": "Potrero Hill",
+  "lat": 37.76252,
+  "lon": -122.3975,
+  "desc": "Potrero Hill village: sunny, quiet, great coffee and views."
+ },
+ {
+  "label": "Irving St & 9th Ave",
+  "nbhd": "Inner Sunset",
+  "lat": 37.76405,
+  "lon": -122.46633,
+  "desc": "Inner Sunset: dense food scene next to Golden Gate Park and UCSF."
+ },
+ {
+  "label": "Judah St & 46th Ave",
+  "nbhd": "Sunset/Parkside",
+  "lat": 37.76043,
+  "lon": -122.50594,
+  "desc": "Outer Sunset: surf-town vibe, Ocean Beach, cafes along Judah."
+ },
+ {
+  "label": "West Portal Ave & Vicente St",
+  "nbhd": "West of Twin Peaks",
+  "lat": 37.73973,
+  "lon": -122.46701,
+  "desc": "West Portal: old-school main street, Muni to downtown in minutes."
+ },
+ {
+  "label": "Cole St & Carl St",
+  "nbhd": "Haight Ashbury",
+  "lat": 37.76581,
+  "lon": -122.44998,
+  "desc": "Cole Valley: quiet village corner, N-Judah, Tank Hill views."
+ },
+ {
+  "label": "Balboa St & 38th Ave",
+  "nbhd": "Outer Richmond",
+  "lat": 37.77567,
+  "lon": -122.4984,
+  "desc": "Balboa Village: Balboa Theatre, cafes, a short walk to the ocean."
+ },
+ {
+  "label": "Church St & Market St",
+  "nbhd": "Castro/Upper Market",
+  "lat": 37.7675,
+  "lon": -122.42897,
+  "desc": "Duboce Triangle hub: transit, Duboce Park, cafes."
+ },
+ {
+  "label": "3rd St & 22nd St",
+  "nbhd": "Potrero Hill",
+  "lat": 37.75794,
+  "lon": -122.38833,
+  "desc": "Dogpatch: breweries, galleries, waterfront parks, new builds."
+ },
+ {
+  "label": "Diamond St & Chenery St",
+  "nbhd": "Glen Park",
+  "lat": 37.73451,
+  "lon": -122.43389,
+  "desc": "Glen Park village: tiny downtown, BART, canyon trails."
+ },
+ {
+  "label": "Post St & Buchanan St",
+  "nbhd": "Japantown",
+  "lat": 37.78558,
+  "lon": -122.42981,
+  "desc": "Japantown: Peace Plaza, ramen, Kinokuniya."
+ },
+ {
+  "label": "Grant Ave & Clay St",
+  "nbhd": "Chinatown",
+  "lat": 37.79427,
+  "lon": -122.40632,
+  "desc": "Chinatown core: dim sum, Portsmouth Square, dense and historic."
+ },
+ {
+  "label": "Hayes St & Octavia Blvd",
+  "nbhd": "Hayes Valley",
+  "lat": 37.77625,
+  "lon": -122.42405,
+  "desc": "Boutiques, wine bars, Patricia's Green; walkable to Civic Center and the Opera."
+ },
+ {
+  "label": "Ferry Building (Embarcadero & Market)",
+  "nbhd": "Financial District/South Beach",
+  "lat": 37.7955,
+  "lon": -122.3937,
+  "desc": "Ferry Building: farmers market, bay views, ferries to Marin and Oakland."
+ }
+]

@@ -1,0 +1,207 @@
+{
+ "Western Addition": {
+  "rail_800m_pct": 9.9,
+  "bars": 4,
+  "dog_parks": 1
+ },
+ "West of Twin Peaks": {
+  "rail_800m_pct": 42.1,
+  "bars": 9,
+  "dog_parks": 0
+ },
+ "Visitacion Valley": {
+  "rail_800m_pct": 23.8,
+  "bars": 0,
+  "dog_parks": 0
+ },
+ "Twin Peaks": {
+  "rail_800m_pct": 40.1,
+  "bars": 0,
+  "dog_parks": 0
+ },
+ "South of Market": {
+  "rail_800m_pct": 81.1,
+  "bars": 33,
+  "dog_parks": 2
+ },
+ "Treasure Island": {
+  "rail_800m_pct": 0.0,
+  "bars": 2,
+  "dog_parks": 1
+ },
+ "Presidio Heights": {
+  "rail_800m_pct": 0.0,
+  "bars": 0,
+  "dog_parks": 0
+ },
+ "Presidio": {
+  "rail_800m_pct": 0.0,
+  "bars": 0,
+  "dog_parks": 0
+ },
+ "Potrero Hill": {
+  "rail_800m_pct": 61.2,
+  "bars": 8,
+  "dog_parks": 2
+ },
+ "Portola": {
+  "rail_800m_pct": 0.0,
+  "bars": 3,
+  "dog_parks": 0
+ },
+ "Pacific Heights": {
+  "rail_800m_pct": 0.0,
+  "bars": 3,
+  "dog_parks": 1
+ },
+ "Outer Richmond": {
+  "rail_800m_pct": 0.0,
+  "bars": 5,
+  "dog_parks": 0
+ },
+ "Outer Mission": {
+  "rail_800m_pct": 62.9,
+  "bars": 2,
+  "dog_parks": 0
+ },
+ "Sunset/Parkside": {
+  "rail_800m_pct": 0.0,
+  "bars": 17,
+  "dog_parks": 0
+ },
+ "Oceanview/Merced/Ingleside": {
+  "rail_800m_pct": 19.5,
+  "bars": 0,
+  "dog_parks": 1
+ },
+ "North Beach": {
+  "rail_800m_pct": 21.8,
+  "bars": 27,
+  "dog_parks": 0
+ },
+ "Noe Valley": {
+  "rail_800m_pct": 9.9,
+  "bars": 4,
+  "dog_parks": 2
+ },
+ "Lone Mountain/USF": {
+  "rail_800m_pct": 0.0,
+  "bars": 5,
+  "dog_parks": 0
+ },
+ "Lincoln Park": {
+  "rail_800m_pct": 0.0,
+  "bars": 1,
+  "dog_parks": 0
+ },
+ "Seacliff": {
+  "rail_800m_pct": 0.0,
+  "bars": 0,
+  "dog_parks": 0
+ },
+ "Nob Hill": {
+  "rail_800m_pct": 70.0,
+  "bars": 32,
+  "dog_parks": 0
+ },
+ "Mission Bay": {
+  "rail_800m_pct": 50.6,
+  "bars": 8,
+  "dog_parks": 4
+ },
+ "Mission": {
+  "rail_800m_pct": 71.8,
+  "bars": 68,
+  "dog_parks": 1
+ },
+ "Russian Hill": {
+  "rail_800m_pct": 4.3,
+  "bars": 16,
+  "dog_parks": 1
+ },
+ "Marina": {
+  "rail_800m_pct": 0.0,
+  "bars": 22,
+  "dog_parks": 1
+ },
+ "Lakeshore": {
+  "rail_800m_pct": 0.0,
+  "bars": 1,
+  "dog_parks": 2
+ },
+ "Tenderloin": {
+  "rail_800m_pct": 93.9,
+  "bars": 45,
+  "dog_parks": 2
+ },
+ "McLaren Park": {
+  "rail_800m_pct": 0.0,
+  "bars": 0,
+  "dog_parks": 0
+ },
+ "Japantown": {
+  "rail_800m_pct": 0.0,
+  "bars": 6,
+  "dog_parks": 0
+ },
+ "Inner Sunset": {
+  "rail_800m_pct": 10.2,
+  "bars": 9,
+  "dog_parks": 0
+ },
+ "Hayes Valley": {
+  "rail_800m_pct": 63.0,
+  "bars": 18,
+  "dog_parks": 1
+ },
+ "Haight Ashbury": {
+  "rail_800m_pct": 15.8,
+  "bars": 15,
+  "dog_parks": 2
+ },
+ "Golden Gate Park": {
+  "rail_800m_pct": 0.0,
+  "bars": 0,
+  "dog_parks": 1
+ },
+ "Inner Richmond": {
+  "rail_800m_pct": 0.0,
+  "bars": 16,
+  "dog_parks": 2
+ },
+ "Glen Park": {
+  "rail_800m_pct": 42.6,
+  "bars": 1,
+  "dog_parks": 1
+ },
+ "Financial District/South Beach": {
+  "rail_800m_pct": 76.9,
+  "bars": 51,
+  "dog_parks": 1
+ },
+ "Excelsior": {
+  "rail_800m_pct": 6.7,
+  "bars": 3,
+  "dog_parks": 1
+ },
+ "Chinatown": {
+  "rail_800m_pct": 99.0,
+  "bars": 29,
+  "dog_parks": 0
+ },
+ "Castro/Upper Market": {
+  "rail_800m_pct": 87.0,
+  "bars": 20,
+  "dog_parks": 2
+ },
+ "Bernal Heights": {
+  "rail_800m_pct": 12.7,
+  "bars": 16,
+  "dog_parks": 1
+ },
+ "Bayview Hunters Point": {
+  "rail_800m_pct": 5.2,
+  "bars": 2,
+  "dog_parks": 2
+ }
+}

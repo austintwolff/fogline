@@ -1,0 +1,438 @@
+<title>Fogline</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#ECEBE6; --water:#D3DDE4; --land:#F4F3EE; --park:#CFDFC6; --road:#FFFFFF; --road2:#E6E4DD; --nb-stroke:#FFFFFF;
+  --panel:#FFFFFF; --panel-2:#F4F3EE; --line:#E2DFD7; --ink:#1F2226; --ink-2:#5A5E66; --ink-3:#8B8F97;
+  --accent:#2B5FAE; --accent-ink:#1D4A8C; --accent-soft:#E4ECF8; --fail:#9EA3AA; --good:#3C7A4F; --warn:#B8860B; --bad:#C2473B;
+  --shadow:0 1px 2px rgba(31,34,38,.06),0 8px 24px rgba(31,34,38,.10);
+  --r1:#FFF6D5; --r2:#FEE49A; --r3:#FDC45E; --r4:#F99E3C; --r5:#EA7124; --r6:#C9441C; --r7:#8F2012;
+  --sel:#1F2226;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;line-height:1.45;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+#app{position:fixed;inset:0}
+#map{position:absolute;inset:0;background:var(--water)}
+#map svg{width:100%;height:100%;display:block;touch-action:none}
+.land{fill:var(--land)}
+.park{fill:var(--park)}
+.road-major{fill:none;stroke:var(--road);stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.road-minor{fill:none;stroke:var(--road2);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.nb{fill-opacity:.92;stroke:var(--nb-stroke);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill-opacity .15s}
+.nb.hatched{fill-opacity:.3}
+.nb.nonres{fill:var(--park);cursor:default}
+.nb.hover{stroke:var(--sel);stroke-width:2}
+.nb.selected{stroke:var(--sel);stroke-width:2.5}
+.hatch{fill:url(#hatch);pointer-events:none}
+.lbl{font-family:"IBM Plex Sans",sans-serif;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:3px;stroke-linejoin:round;pointer-events:none;text-anchor:middle}
+.lbl.nonres{fill:var(--ink-3);font-style:italic}
+.pin{fill:var(--accent);stroke:#fff;stroke-width:1.6;vector-effect:non-scaling-stroke;cursor:pointer}
+.pin.watch{fill:var(--panel);stroke:var(--bad);stroke-width:2}
+.pin:hover{fill:var(--accent-ink)}
+.pin.watch:hover{fill:var(--bad)}
+.pin-lbl{font-family:"IBM Plex Sans",sans-serif;font-weight:500;fill:var(--accent-ink);paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}
+.pin-lbl.watch{fill:var(--bad)}
+
+/* floating chrome */
+.chrome{position:absolute;z-index:5}
+.card{background:var(--panel);border-radius:14px;box-shadow:var(--shadow)}
+#panel{top:14px;left:14px;width:340px;max-height:calc(100% - 28px);display:flex;flex-direction:column}
+#brand{display:flex;align-items:baseline;gap:10px;padding:14px 16px 8px}
+#brand h1{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em;margin:0}
+#brand span{color:var(--ink-3);font-size:12px}
+.tabs{display:flex;gap:4px;padding:0 10px 10px}
+.tab{flex:1;border:0;background:transparent;border-radius:999px;padding:7px 10px;color:var(--ink-2);font-weight:500}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--panel)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow:auto;padding:0 6px 10px;border-top:1px solid var(--line)}
+.layerrow{display:flex;align-items:center;gap:8px;padding:10px 10px 4px}
+.layerrow label{color:var(--ink-2);white-space:nowrap}
+.layerrow select{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--panel-2)}
+.group{padding:8px 10px 4px}
+.group h3{margin:8px 0 2px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.metric{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name val" "imp imp" "thr thr";row-gap:2px;padding:7px 0;border-bottom:1px solid var(--line)}
+.metric:last-child{border-bottom:0}
+.metric .name{grid-area:name;font-weight:500;display:flex;align-items:center;gap:6px}
+.metric .name button{border:0;background:transparent;padding:0 2px;color:var(--ink-3);border-radius:4px;line-height:1}
+.metric .name button[aria-pressed="true"]{color:var(--accent)}
+.metric .name button:hover{color:var(--accent)}
+.metric .val{grid-area:val;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ctl{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px}
+.ctl.imp{grid-area:imp}.ctl.thr{grid-area:thr}
+.ctl span{font-size:11px;color:var(--ink-3)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:18px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--panel);border:2px solid var(--ink-2)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--ink-2)}
+input[type=range].imp::-webkit-slider-thumb{border-color:var(--accent);background:var(--accent)}
+input[type=range].imp::-moz-range-thumb{border-color:var(--accent);background:var(--accent)}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.pcount{padding:8px 10px 2px;color:var(--ink-2);font-size:12px}
+.pcount b{color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 4px}
+.chip{border:1px solid var(--line);background:var(--panel-2);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--ink-2)}
+.chip:hover{border-color:var(--ink-3);color:var(--ink)}
+/* rankings */
+.rank{display:grid;grid-template-columns:22px 1fr 44px;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer}
+.rank:hover{background:var(--panel-2)}
+.rank.sel{background:var(--accent-soft)}
+.rank .n{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);font-size:11px}
+.rank .bar{height:4px;border-radius:2px;background:var(--line);margin-top:3px;overflow:hidden}
+.rank .bar i{display:block;height:100%;background:var(--accent)}
+.rank .s{font-family:"IBM Plex Mono",monospace;text-align:right;font-variant-numeric:tabular-nums}
+.rank.fail{opacity:.55}
+.rank .why{font-size:11px;color:var(--ink-3)}
+/* detail card */
+#detail{top:14px;right:14px;width:320px;max-height:calc(100% - 28px);overflow:auto;padding:14px 16px}
+#detail[hidden]{display:none}
+#detail h2{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em}
+#detail .sub{color:var(--ink-2);font-size:12px;margin:2px 0 10px}
+#detail .score{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+#detail .score b{font-family:"Bricolage Grotesque",sans-serif;font-size:34px;font-weight:700;color:var(--accent-ink);line-height:1}
+#detail .score span{color:var(--ink-3);font-size:12px}
+.drow{display:grid;grid-template-columns:1fr 78px 54px;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12px}
+.drow:last-child{border-bottom:0}
+.drow .k{color:var(--ink-2)}
+.drow .v{font-family:"IBM Plex Mono",monospace;text-align:right;font-variant-numeric:tabular-nums}
+.drow .p{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.drow .p i{display:block;height:100%;background:var(--accent)}
+.drow.fail .k::after{content:" · below your bar";color:var(--bad);font-size:11px}
+#detail .close{position:absolute;top:10px;right:10px;border:0;background:var(--panel-2);border-radius:999px;width:26px;height:26px;color:var(--ink-2)}
+#detail .dh{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:12px 0 2px}
+#detail .note{font-size:11px;color:var(--ink-3);margin-top:10px}
+/* search */
+#search{top:14px;right:14px;display:flex;gap:6px}
+#search input{width:230px;border:0;border-radius:12px;padding:9px 12px 9px 32px;background:var(--panel);box-shadow:var(--shadow);color:var(--ink)}
+#search input::placeholder{color:var(--ink-3)}
+#search input:focus{outline:2px solid var(--accent)}
+#search .ico{position:absolute;left:11px;top:9px;color:var(--ink-3);pointer-events:none}
+#search.shifted{right:348px}
+/* zoom + legend + attribution */
+#zoom{right:14px;bottom:44px;display:flex;flex-direction:column;gap:4px}
+#zoom button{width:32px;height:32px;border:0;border-radius:9px;background:var(--panel);box-shadow:var(--shadow);font-size:16px;color:var(--ink-2)}
+#zoom button:hover{color:var(--ink)}
+#legend{left:372px;bottom:44px;padding:10px 12px;width:330px;display:none}
+#legend .t{font-weight:600;margin-bottom:6px;font-size:12px}
+#legend .ramp{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--r1),var(--r2),var(--r3),var(--r4),var(--r5),var(--r6),var(--r7))}
+#legend .ticks{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-3);margin-top:3px}
+#legend .key{display:flex;gap:12px;margin-top:6px;font-size:11px;color:var(--ink-2);align-items:center}
+#legend .sw{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+#attrib{left:0;right:0;bottom:0;padding:6px 14px;font-size:10.5px;color:var(--ink-3);background:color-mix(in srgb,var(--panel) 85%,transparent);border-top:1px solid var(--line);line-height:1.35}
+#attrib b{color:var(--ink-2);font-weight:500}
+/* tooltip */
+#tip{position:absolute;z-index:9;pointer-events:none;background:var(--panel);box-shadow:var(--shadow);border-radius:10px;padding:9px 11px;min-width:170px;max-width:240px;display:none}
+#tip .n{font-weight:600;font-size:13px}
+#tip .s{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-2);margin-top:2px}
+#tip .rows{margin-top:6px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:11.5px}
+#tip .rows span:nth-child(odd){color:var(--ink-3)}
+#tip .rows span:nth-child(even){font-family:"IBM Plex Mono",monospace;text-align:right;font-variant-numeric:tabular-nums}
+#tip .fail{color:var(--bad);font-size:11px;margin-top:4px}
+#tip .d{color:var(--ink-2);font-size:11.5px;margin-top:3px}
+@media (max-width:760px){
+  #panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:46vh;border-radius:14px 14px 0 0}
+  #detail{top:auto;left:0;right:0;bottom:0;width:auto;max-height:60vh;border-radius:14px 14px 0 0}
+  #search{top:12px;right:12px;left:12px}#search input{width:100%}#search.shifted{right:12px}
+  #legend{display:none!important}#zoom{bottom:48vh}#attrib{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div id="app">
+  <div id="map"></div>
+
+  <section id="panel" class="chrome card" aria-label="Preferences and rankings">
+    <div id="brand"><h1>Fogline</h1><span>San Francisco, by the numbers you care about</span></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="prefs">Preferences</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="ranks">Rankings</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="about">Data</button>
+    </div>
+    <div class="scroll">
+      <div data-pane="prefs">
+        <div class="layerrow"><label for="layer">Color map by</label><select id="layer"></select></div>
+        <div class="presets" id="presets"></div>
+        <div class="pcount" id="pcount"></div>
+        <div id="metrics"></div>
+      </div>
+      <div data-pane="ranks" hidden>
+        <div class="pcount">Ranked by your weights. Greyed rows miss one of your minimums.</div>
+        <div id="ranks"></div>
+      </div>
+      <div data-pane="about" hidden>
+        <div class="group" id="about"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="search" class="chrome"><span class="ico">⌕</span><input id="q" list="nbhds" placeholder="Find a neighborhood" aria-label="Find a neighborhood"><datalist id="nbhds"></datalist></div>
+
+  <section id="detail" class="chrome card" hidden aria-live="polite"></section>
+
+  <div id="zoom" class="chrome"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view" title="Reset view">⌂</button></div>
+  <div id="legend" class="chrome card"></div>
+  <div id="attrib" class="chrome"></div>
+  <div id="tip"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+const DATA = __DATA__;
+const CITY_MEDIAN_RENT = 4316;
+// ---------- metric definitions ----------
+const METRICS = [
+ {key:"sun_hrs", group:"Weather", label:"Summer sunshine", unit:"h/day", dir:1, fmt:v=>v.toFixed(1)+" h", thrFmt:v=>"≥ "+v.toFixed(1)+" h/day", step:.1, w:3,
+  about:"Average bright-sunshine hours per day, June–September 2024 and 2025, from NOAA's 3 km HRRR weather model (sampled at up to 7 points per neighborhood via Open-Meteo). Lower = foggier."},
+ {key:"summer_high_f", group:"Weather", label:"Summer afternoon high", unit:"°F", dir:1, fmt:v=>v.toFixed(0)+"°F", thrFmt:v=>"≥ "+v.toFixed(0)+"°F", step:1, w:0,
+  about:"Mean daily high, June–September 2024–25, same HRRR source. The west side runs ~8°F cooler than the Mission in summer."},
+ {key:"violent_per_1k", group:"Safety & streets", label:"Violent crime", unit:"per 1k residents / yr", dir:-1, fmt:v=>v.toFixed(1)+" /1k", thrFmt:v=>"≤ "+v.toFixed(0)+" per 1k", step:1, w:3,
+  about:"SFPD incident reports (assault, robbery, homicide, sex offenses, weapons) in the last 12 months per 1,000 residents (ACS 2023). Downtown districts look worse than they feel because daytime population dwarfs residents."},
+ {key:"property_per_1k", group:"Safety & streets", label:"Property crime", unit:"per 1k residents / yr", dir:-1, fmt:v=>v.toFixed(0)+" /1k", thrFmt:v=>"≤ "+v.toFixed(0)+" per 1k", step:5, w:1,
+  about:"SFPD reports of theft, burglary, car theft, vandalism and arson in the last 12 months per 1,000 residents. Car break-ins dominate this number."},
+ {key:"carbreak_per_km2", group:"Safety & streets", label:"Car break-ins", unit:"per km² / yr", dir:-1, fmt:v=>d3.format(",.0f")(v)+" /km²", thrFmt:v=>"≤ "+d3.format(",.0f")(v)+" /km²", step:25, w:0,
+  about:"SFPD 'larceny from vehicle' reports in the last 12 months per square km. Per area rather than per resident because break-ins follow parked cars and visitors, not residents. Matters if you'll keep a car on the street."},
+ {key:"injury_per_km2", group:"Safety & streets", label:"Traffic injuries", unit:"people injured per km² / yr", dir:-1, fmt:v=>v.toFixed(0)+" /km²", thrFmt:v=>"≤ "+v.toFixed(0)+" /km²", step:5, w:0,
+  about:"People injured in traffic crashes, Jan 2023 – Oct 2026 (DataSF / Vision Zero), per square km per year. A proxy for how hostile the streets are to walking and biking; downtown and SoMa are the worst."},
+ {key:"noise_per_km2", group:"Safety & streets", label:"Noise complaints", unit:"311 reports / km² / yr", dir:-1, fmt:v=>d3.format(",.0f")(v)+" /km²", thrFmt:v=>"≤ "+d3.format(",.0f")(v)+" /km²", step:10, w:0,
+  about:"311 noise complaints in the last 12 months per square km."},
+ {key:"clean_per_km2", group:"Safety & streets", label:"Street cleanliness", unit:"311 reports / km² / yr", dir:-1, fmt:v=>d3.format(",.0f")(v)+" /km²", thrFmt:v=>"≤ "+d3.format(",.0f")(v)+" /km²", step:250, w:2,
+  about:"311 requests for street & sidewalk cleaning, encampments, graffiti, blocked sidewalks and overflowing bins, last 12 months, per square km. Fewer = cleaner blocks."},
+ {key:"walk", group:"Getting around", label:"Walk Score", unit:"0–100", dir:1, fmt:v=>v+"", thrFmt:v=>"≥ "+v, step:1, w:3,
+  about:"Walk Score (walkscore.com) averaged over the sub-neighborhoods inside each area."},
+ {key:"transit", group:"Getting around", label:"Transit Score", unit:"0–100", dir:1, fmt:v=>v+"", thrFmt:v=>"≥ "+v, step:1, w:1,
+  about:"Transit Score from the same source: Muni and BART access."},
+ {key:"rail_800m_pct", group:"Getting around", label:"Rail access", unit:"% of area within 800 m of BART / Caltrain / Muni Metro subway", dir:1, fmt:v=>v.toFixed(0)+"%", thrFmt:v=>"≥ "+v.toFixed(0)+"%", step:5, w:0,
+  about:"Share of the neighborhood within a 10-minute walk of a BART, Caltrain, or Muni Metro subway station (Market St tunnel, Twin Peaks tunnel, Central Subway). Surface streetcar stops are not counted, so the Sunset and Marina read low even where Muni is decent."},
+ {key:"transit_min", group:"Getting around", label:"Transit time to downtown", unit:"minutes to Montgomery St", dir:-1, fmt:v=>v+" min", thrFmt:v=>"≤ "+v+" min", step:1, w:1,
+  about:"Google Maps' recommended transit route from the neighborhood's center to Montgomery St BART, checked on a weekday afternoon in Oct 2026. One snapshot, not an average; a 5-minute difference is noise."},
+ {key:"hill_step_m", group:"Getting around", label:"Flat terrain", unit:"m elevation change per 250 m", dir:-1, fmt:v=>v.toFixed(0)+" m/250m", thrFmt:v=>"≤ "+v.toFixed(0)+" m per 250 m", step:1, w:1,
+  about:"Average elevation change between points 250 m apart (SRTM 90 m terrain via Open-Meteo). Mission Bay is 4 m; Glen Park is 31 m. Lower = easier walking and biking."},
+ {key:"rent", group:"Cost", label:"Median rent", unit:"$ / month", dir:-1, fmt:v=>"$"+d3.format(",")(v), thrFmt:v=>"≤ $"+d3.format(",")(v), step:100, w:2,
+  about:"Zillow Observed Rent Index for the ZIP code(s) covering each neighborhood, August 2026 (all bedroom counts, smoothed). Not a 1-bedroom price; use it for relative cost."},
+ {key:"park_400m_pct", group:"Neighborhood life", label:"Park access", unit:"% of area within a 5-min walk of a park", dir:1, fmt:v=>v.toFixed(0)+"%", thrFmt:v=>"≥ "+v.toFixed(0)+"%", step:1, w:2,
+  about:"Share of the neighborhood's area within ~400 m of a park or open space (SF Rec & Park land plus OpenStreetMap parks ≥ 0.4 ha)."},
+ {key:"trees_per_km2", group:"Neighborhood life", label:"Street trees", unit:"per km²", dir:1, fmt:v=>d3.format(",.0f")(v)+" /km²", thrFmt:v=>"≥ "+d3.format(",.0f")(v)+" /km²", step:100, w:0,
+  about:"Street trees from the city's tree inventory (138,739 trees), per square km. A commenter called the treeless outer avenues 'bad for the soul'; this is the number behind that."},
+ {key:"food_per_km2", group:"Neighborhood life", label:"Cafés, restaurants & bars", unit:"per km²", dir:1, fmt:v=>v.toFixed(0)+" /km²", thrFmt:v=>"≥ "+v.toFixed(0)+" /km²", step:5, w:2,
+  about:"Density of cafés, restaurants, bars and pubs mapped in OpenStreetMap. A proxy for 'is there life on the street'."},
+ {key:"bars_per_km2", group:"Neighborhood life", label:"Bars & nightlife", unit:"bars/pubs per km²", dir:1, fmt:v=>v.toFixed(0)+" /km²", thrFmt:v=>"≥ "+v.toFixed(0)+" /km²", step:1, w:0,
+  about:"Bars and pubs mapped in OpenStreetMap, per square km. Set the weight negative-ish by raising 'Noise complaints' if you want quiet instead."},
+ {key:"crowd_near", group:"Neighborhood life", label:"Loved blocks nearby", unit:"score", dir:1, fmt:v=>v.toFixed(0), thrFmt:v=>"≥ "+v.toFixed(0), step:5, w:2,
+  about:"Gravity toward the specific streets and corners locals keep recommending: 65 pins pulled from ~310 Reddit, Quora and Blind comments (via search-engine indexes, since Reddit blocks crawlers). Each pin is weighted by how many separate threads named it, and its pull fades with distance (half strength at ~500 m). 100 = the neighborhood with the most loved blocks in and around it."},
+ {key:"buzz", group:"Neighborhood life", label:"Local sentiment", unit:"% positive mentions", dir:1, fmt:v=>v.toFixed(0)+"%", thrFmt:v=>"≥ "+v.toFixed(0)+"%", step:5, w:1,
+  about:"Share of crowd mentions about the neighborhood that were positive, smoothed so a single comment can't make a perfect score. Grey = fewer than 3 mentions found. Mention counts are shaped by which threads a search engine surfaces, so read this as 'how people talk about it', not 'how many people like it'."},
+];
+const BY = Object.fromEntries(METRICS.map(m=>[m.key,m]));
+const nb = DATA.metrics.nbhd;
+const RES = nb.filter(r=>r.residential);
+// percentile ranks among residential neighborhoods
+METRICS.forEach(m=>{
+  const vals = RES.map(r=>r[m.key]).filter(v=>v!=null).sort((a,b)=>a-b);
+  nb.forEach(r=>{ const v=r[m.key]; if(v==null){r["p_"+m.key]=null;return;}
+    const lo = d3.bisectLeft(vals,v), hi=d3.bisectRight(vals,v); let p=((lo+hi)/2)/(vals.length-1)*100; if(m.dir<0) p=100-p; r["p_"+m.key]=Math.max(0,Math.min(100,p)); });
+  const ext = d3.extent(RES.map(r=>r[m.key]).filter(v=>v!=null));
+  m.min = Math.floor(ext[0]/m.step)*m.step; m.max = Math.ceil(ext[1]/m.step)*m.step;
+  m.thr = m.dir>0 ? m.min : m.max;  // default: no constraint
+});
+const state = { layer:"match", selected:null, hover:null, showPins:true };
+const PRESETS = [
+ {n:"Balanced", w:{sun_hrs:3,violent_per_1k:3,walk:3,rent:2,park_400m_pct:2,food_per_km2:2,corridor:2,clean_per_km2:2,property_per_1k:1,transit:1,hill_step_m:1,summer_high_f:0}},
+ {n:"Sun chaser", w:{sun_hrs:5,summer_high_f:3,violent_per_1k:2,walk:2,rent:1,park_400m_pct:1,food_per_km2:1,corridor:1,clean_per_km2:1,property_per_1k:1,transit:0,hill_step_m:1}},
+ {n:"Car-free", w:{walk:5,transit:4,rail_800m_pct:3,transit_min:3,hill_step_m:3,food_per_km2:3,corridor:2,violent_per_1k:2,sun_hrs:1,rent:2,park_400m_pct:1,clean_per_km2:1,property_per_1k:1,summer_high_f:0}},
+ {n:"Quiet & safe", w:{violent_per_1k:5,noise_per_km2:3,injury_per_km2:2,trees_per_km2:2,property_per_1k:3,clean_per_km2:4,park_400m_pct:3,sun_hrs:2,walk:2,rent:1,food_per_km2:0,corridor:1,transit:1,hill_step_m:0,summer_high_f:0}},
+ {n:"Budget", w:{rent:5,walk:3,transit:3,violent_per_1k:2,sun_hrs:2,food_per_km2:1,corridor:1,park_400m_pct:1,clean_per_km2:1,property_per_1k:1,hill_step_m:0,summer_high_f:0}},
+];
+function passes(r){ return METRICS.filter(m=>{ const v=r[m.key]; if(v==null) return false; return m.dir>0 ? v < m.thr - 1e-9 : v > m.thr + 1e-9; }).map(m=>m.key); }
+function score(r){ let W=0,S=0; METRICS.forEach(m=>{ const p=r["p_"+m.key]; if(p==null||!m.w) return; W+=m.w; S+=m.w*p; }); return W? S/W : 50; }
+function compute(){ nb.forEach(r=>{ r.fails = r.residential ? passes(r) : []; r.match = r.residential ? score(r) : null; }); }
+
+// ---------- map ----------
+const mapEl = document.getElementById("map");
+const svg = d3.select(mapEl).append("svg");
+const defs = svg.append("defs");
+const pat = defs.append("pattern").attr("id","hatch").attr("patternUnits","userSpaceOnUse").attr("width",6).attr("height",6).attr("patternTransform","rotate(45)");
+pat.append("line").attr("x1",0).attr("y1",0).attr("x2",0).attr("y2",6).attr("stroke","var(--fail)").attr("stroke-width",1.2).attr("opacity",.75);
+const root = svg.append("g");
+const proj = d3.geoMercator();
+const path = d3.geoPath(proj);
+const D = DATA.draw;
+const toFeat = rings => ({type:"Feature",geometry:{type:"Polygon",coordinates:rings}});
+const landF = {type:"Feature",geometry:{type:"MultiPolygon",coordinates:D.land}};
+const parksF = {type:"Feature",geometry:{type:"MultiPolygon",coordinates:D.parks}};
+const nbF = D.nbhd.map(n=>({type:"Feature",properties:{name:n.name},geometry:{type:"MultiPolygon",coordinates:n.rings}}));
+const roadsMajor = {type:"Feature",geometry:{type:"MultiLineString",coordinates:D.roads.major}};
+const roadsMinor = {type:"Feature",geometry:{type:"MultiLineString",coordinates:D.roads.secondary}};
+const gLand = root.append("g"), gNb = root.append("g"), gHatch = root.append("g"), gRoads = root.append("g"), gLbl = root.append("g"), gPins = root.append("g");
+gLand.append("path").attr("class","land");
+gLand.append("path").attr("class","park");
+gRoads.append("path").attr("class","road-minor"); gRoads.append("path").attr("class","road-major");
+const nbSel = gNb.selectAll("path").data(nbF).join("path").attr("class","nb");
+const hatchSel = gHatch.selectAll("path").data(nbF).join("path").attr("class","hatch").style("display","none");
+const rowsByName = Object.fromEntries(nb.map(r=>[r.name,r]));
+const lblSel = gLbl.selectAll("text").data(nbF).join("text").attr("class",d=>"lbl"+(rowsByName[d.properties.name].residential?"":" nonres")).text(d=>shortName(d.properties.name));
+const PLACES = DATA.crowd.places.slice().sort((a,b)=>a.w-b.w);
+const pinSel = gPins.selectAll("g").data(PLACES).join("g").attr("class",d=>"pg "+d.kind);
+pinSel.append("circle").attr("class",d=>"pin "+d.kind);
+pinSel.append("text").attr("class",d=>"pin-lbl "+d.kind).text(d=>d.label.replace(/ \(.*\)$/,""));
+const pr = d=> d.kind==="watch" ? 3.5 : 3+Math.sqrt(d.w)*1.6;
+function shortName(n){ return n.replace("Financial District/South Beach","FiDi / South Beach").replace("Oceanview/Merced/Ingleside","Oceanview / Ingleside").replace("Castro/Upper Market","Castro").replace("Sunset/Parkside","Sunset / Parkside").replace("Bayview Hunters Point","Bayview").replace("Lone Mountain/USF","Lone Mtn / USF").replace("West of Twin Peaks","West of Twin Peaks"); }
+let k = 1, W=0, H=0;
+const zoom = d3.zoom().scaleExtent([1,9]).on("zoom",(ev)=>{ root.attr("transform",ev.transform); k=ev.transform.k; relabel(); });
+svg.call(zoom).on("dblclick.zoom",null);
+function relabel(){
+  const fs = Math.max(7.5, 11/Math.sqrt(k))/k;
+  lblSel.attr("font-size",fs+"px").style("display",d=>{ const r=rowsByName[d.properties.name]; return (r.area_km2<0.9 && k<2.2)?"none":null; });
+  pinSel.style("display",d=>state.showPins && (k>=1.4 || d.w>=6) ? null : "none");
+  pinSel.select("circle").attr("r",d=>pr(d)/k);
+  pinSel.select("text").attr("font-size",(10/k)+"px").attr("dx",d=>(pr(d)+3)/k).attr("dy",3.5/k).style("display",d=>(k>=3 || (k>=2 && d.w>=6))?null:"none");
+}
+function layout(){
+  W = mapEl.clientWidth; H = mapEl.clientHeight;
+  const left = window.innerWidth>760 ? 372 : 16, right = window.innerWidth>760 ? 16 : 16, top=70, bottom = window.innerWidth>760? 120 : window.innerHeight*0.48;
+  proj.fitExtent([[left,top],[W-right,H-bottom]], landF);
+  gLand.select(".land").attr("d",path(landF)); gLand.select(".park").attr("d",path(parksF));
+  gRoads.select(".road-minor").attr("d",path(roadsMinor)); gRoads.select(".road-major").attr("d",path(roadsMajor));
+  nbSel.attr("d",path); hatchSel.attr("d",path);
+  lblSel.attr("transform",d=>{ const r=rowsByName[d.properties.name]; const [x,y]=proj([r.lon,r.lat]); return `translate(${x},${y})`; });
+  pinSel.attr("transform",d=>{ const [x,y]=proj([d.lon,d.lat]); return `translate(${x},${y})`; });
+  relabel();
+}
+window.addEventListener("resize",layout);
+
+// ---------- color ----------
+function rampColors(){ const cs=getComputedStyle(document.documentElement); return [1,2,3,4,5,6,7].map(i=>cs.getPropertyValue("--r"+i).trim()); }
+let ramp = d3.scaleSequential(d3.interpolateRgbBasis(rampColors())).domain([0,100]);
+function paint(){
+  const dom = state.layer==="match" ? (()=>{ const v=RES.map(r=>r.match); const lo=d3.min(v), hi=d3.max(v); return hi-lo>5 ? [lo,hi] : [0,100]; })() : [0,100];
+  ramp = d3.scaleSequential(d3.interpolateRgbBasis(rampColors())).domain(dom);
+  nbSel.attr("class",d=>{ const r=rowsByName[d.properties.name]; let c="nb"; if(!r.residential) c+=" nonres"; else if(r.fails.length) c+=" hatched"; if(state.selected===r.name) c+=" selected"; if(state.hover===r.name) c+=" hover"; return c; })
+       .style("fill",d=>{ const r=rowsByName[d.properties.name]; if(!r.residential) return null; const v = state.layer==="match" ? r.match : r["p_"+state.layer]; return v==null ? "var(--fail)" : ramp(v); });
+  hatchSel.style("display",d=>{ const r=rowsByName[d.properties.name]; return r.residential && r.fails.length ? null : "none"; });
+  renderLegend(); renderRanks(); renderCount(); if(state.selected) renderDetail(rowsByName[state.selected]);
+}
+
+// ---------- UI: metrics panel ----------
+const metricsEl = document.getElementById("metrics");
+function buildMetrics(){
+  metricsEl.innerHTML="";
+  const groups = [...new Set(METRICS.map(m=>m.group))];
+  groups.forEach(g=>{
+    const sec = document.createElement("div"); sec.className="group"; sec.innerHTML=`<h3>${g}</h3>`;
+    METRICS.filter(m=>m.group===g).forEach(m=>{
+      const el = document.createElement("div"); el.className="metric"; el.dataset.key=m.key;
+      el.innerHTML = `<div class="name"><button type="button" title="Color the map by ${m.label}" aria-label="Color the map by ${m.label}" aria-pressed="${state.layer===m.key}">◉</button>${m.label}</div>
+        <div class="val"><span class="thrv"></span></div>
+        <div class="ctl imp"><span>Importance</span><input class="imp" type="range" min="0" max="5" step="1" value="${m.w}" aria-label="${m.label} importance"></div>
+        <div class="ctl thr"><span>Must be</span><input class="thr" type="range" min="${m.min}" max="${m.max}" step="${m.step}" value="${m.thr}" aria-label="${m.label} minimum"></div>`;
+      if(m.dir<0){ const t=el.querySelector("input.thr"); }
+      el.querySelector("input.imp").addEventListener("input",e=>{ m.w=+e.target.value; compute(); paint(); });
+      el.querySelector("input.thr").addEventListener("input",e=>{ m.thr=+e.target.value; updateThrLabel(el,m); compute(); paint(); });
+      el.querySelector(".name button").addEventListener("click",()=>{ setLayer(state.layer===m.key?"match":m.key); });
+      updateThrLabel(el,m);
+      sec.appendChild(el);
+    });
+    metricsEl.appendChild(sec);
+  });
+}
+function updateThrLabel(el,m){
+  const unconstrained = m.dir>0 ? m.thr<=m.min : m.thr>=m.max;
+  el.querySelector(".thrv").textContent = unconstrained ? "any" : m.thrFmt(m.thr);
+  el.querySelector(".thrv").style.color = unconstrained ? "var(--ink-3)" : "var(--accent-ink)";
+}
+function syncSliders(){ METRICS.forEach(m=>{ const el=metricsEl.querySelector(`.metric[data-key="${m.key}"]`); el.querySelector("input.imp").value=m.w; el.querySelector("input.thr").value=m.thr; updateThrLabel(el,m); el.querySelector(".name button").setAttribute("aria-pressed",state.layer===m.key); }); }
+const layerSel = document.getElementById("layer");
+layerSel.innerHTML = `<option value="match">Match score (your weights)</option>` + METRICS.map(m=>`<option value="${m.key}">${m.label}</option>`).join("");
+layerSel.addEventListener("change",e=>setLayer(e.target.value));
+function setLayer(l){ state.layer=l; layerSel.value=l; syncSliders(); paint(); }
+const presetsEl = document.getElementById("presets");
+PRESETS.forEach(p=>{ const b=document.createElement("button"); b.className="chip"; b.textContent=p.n; b.addEventListener("click",()=>{ METRICS.forEach(m=>{ m.w = p.w[m.key] ?? 0; }); syncSliders(); compute(); paint(); }); presetsEl.appendChild(b); });
+const reset=document.createElement("button"); reset.className="chip"; reset.textContent="Clear minimums"; reset.addEventListener("click",()=>{ METRICS.forEach(m=>{ m.thr = m.dir>0?m.min:m.max; }); syncSliders(); compute(); paint(); }); presetsEl.appendChild(reset);
+function renderCount(){ const ok = RES.filter(r=>!r.fails.length).length; document.getElementById("pcount").innerHTML = `<b>${ok}</b> of ${RES.length} residential neighborhoods clear your minimums. Hatched areas miss at least one.`; }
+
+// tabs
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{ document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t)); document.querySelectorAll("[data-pane]").forEach(p=>p.hidden = p.dataset.pane!==t.dataset.tab); }));
+
+// ---------- rankings ----------
+function renderRanks(){
+  const el=document.getElementById("ranks");
+  const rows = RES.slice().sort((a,b)=>(b.fails.length?0:1)-(a.fails.length?0:1) || b.match-a.match);
+  el.innerHTML = rows.map((r,i)=>`<div class="rank${r.fails.length?" fail":""}${state.selected===r.name?" sel":""}" data-n="${r.name}" role="button" tabindex="0">
+     <span class="n">${i+1}</span><div><div>${r.name}</div>${r.fails.length?`<div class="why">misses ${r.fails.map(k=>BY[k].label.toLowerCase()).join(", ")}</div>`:`<div class="bar"><i style="width:${r.match}%"></i></div>`}</div><span class="s">${r.match.toFixed(0)}</span></div>`).join("");
+  el.querySelectorAll(".rank").forEach(x=>{ const go=()=>select(x.dataset.n,true); x.addEventListener("click",go); x.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();go();} }); });
+}
+
+// ---------- detail ----------
+const detail = document.getElementById("detail");
+function select(name, fly){
+  state.selected = (state.selected===name)? null : name;
+  document.getElementById("search").classList.toggle("shifted", !!state.selected && window.innerWidth>760);
+  if(!state.selected){ detail.hidden=true; paint(); return; }
+  const r=rowsByName[name]; renderDetail(r); detail.hidden=false; paint();
+  if(fly){ const f = nbF.find(x=>x.properties.name===name); const [[x0,y0],[x1,y1]] = path.bounds(f); const s = Math.min(6, 0.6/Math.max((x1-x0)/W,(y1-y0)/H)); const cx=(x0+x1)/2, cy=(y0+y1)/2; svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate(W/2-s*cx,H/2-s*cy).scale(s)); }
+}
+function renderDetail(r){
+  const med = k=>d3.median(RES.map(x=>x[k]).filter(v=>v!=null));
+  const rows = METRICS.map(m=>{ const v=r[m.key]; const p=r["p_"+m.key]; const fail=r.fails.includes(m.key); return `<div class="drow${fail?" fail":""}"><span class="k">${m.label}</span><span class="v">${v==null?"—":m.fmt(v)}</span><span class="p" title="better than ${p?p.toFixed(0):0}% of neighborhoods"><i style="width:${p||0}%"></i></span></div>`; }).join("");
+  const extras = `<div class="drow"><span class="k">Residents</span><span class="v">${d3.format(",")(r.pop)}</span><span></span></div>
+   <div class="drow"><span class="k">Bike Score</span><span class="v">${r.bike}</span><span></span></div>
+   <div class="drow"><span class="k">Grocery stores</span><span class="v">${r.grocery}</span><span></span></div>
+   <div class="drow"><span class="k">Gyms / studios</span><span class="v">${r.gym}</span><span></span></div>
+   <div class="drow"><span class="k">Dog parks</span><span class="v">${r.dog_parks}</span><span></span></div>
+   <div class="drow"><span class="k">Pedestrian-involved crashes / yr</span><span class="v">${r.ped_crashes}</span><span></span></div>
+   <div class="drow"><span class="k">Afternoon low cloud (Jun–Sep)</span><span class="v">${r.pm_lowcloud.toFixed(0)}%</span><span></span></div>
+   <div class="drow"><span class="k">Rent change, 12 mo</span><span class="v">${r.rent_yoy==null?"—":(r.rent_yoy>0?"+":"")+r.rent_yoy+"%"}</span><span></span></div>`;
+  const bz = DATA.crowd.buzz[r.name];
+  const pinsHere = PLACES.filter(c=>c.nbhd===r.name).sort((a,b)=>b.w-a.w).slice(0,6).map(c=>`<div class="drow"><span class="k" style="grid-column:1/-1">${c.kind==="watch"?"⚠":"★"} <b>${c.label}</b> — ${c.quote}</span></div>`).join("");
+  const quotes = bz ? bz.quotes.slice(0,6).map(q=>`<div class="drow"><span class="k" style="grid-column:1/-1;color:var(--ink)">${q.s==="-"?"−":q.s==="~"?"±":"+"} “${q.q}” <span style="color:var(--ink-3)">— ${q.src}</span></span></div>`).join("") : "";
+  const streets = (bz?`<h3 class="dh">What locals say <span style="color:var(--ink-3);font-weight:400;text-transform:none;letter-spacing:0">· ${bz.pos} positive, ${bz.mixed} mixed, ${bz.neg} negative</span></h3>${quotes}`:"") + (pinsHere?`<h3 class="dh">Named blocks here</h3>${pinsHere}`:"");
+  detail.innerHTML = `<button class="close" aria-label="Close">×</button><h2>${r.name}</h2><div class="sub">${r.residential?`${d3.format(",")(r.pop)} residents · ${r.area_km2} km²`:"Parkland, not residential"}</div>
+    ${r.residential?`<div class="score"><b>${r.match.toFixed(0)}</b><span>match score · bar = percentile vs other neighborhoods</span></div>`:""}
+    ${rows}${extras}${streets}
+    <div class="note">Median rent here is ${r.rent? (r.rent>CITY_MEDIAN_RENT?"above":"below")+" the citywide median":"unavailable"}. Crime rates are per resident, so downtown and tourist districts read high.</div>`;
+  detail.querySelector(".close").addEventListener("click",()=>select(r.name));
+}
+
+// ---------- tooltip + hover ----------
+const tip = document.getElementById("tip");
+function showTip(html, ev){ tip.innerHTML=html; tip.style.display="block"; moveTip(ev); }
+function moveTip(ev){ const pad=14; let x=ev.clientX+pad, y=ev.clientY+pad; const rct=tip.getBoundingClientRect(); if(x+rct.width>window.innerWidth-8) x=ev.clientX-rct.width-pad; if(y+rct.height>window.innerHeight-8) y=ev.clientY-rct.height-pad; tip.style.left=x+"px"; tip.style.top=y+"px"; }
+function hideTip(){ tip.style.display="none"; }
+nbSel.on("pointerenter",(ev,d)=>{ const r=rowsByName[d.properties.name]; state.hover=r.name; paint();
+    const top = METRICS.filter(m=>m.w>0).slice(0,6);
+    const body = r.residential ? `<div class="s">match ${r.match.toFixed(0)}${state.layer!=="match"?` · ${BY[state.layer].label}: ${BY[state.layer].fmt(r[state.layer])}`:""}</div><div class="rows">${top.map(m=>`<span>${m.label}</span><span>${r[m.key]==null?"—":m.fmt(r[m.key])}</span>`).join("")}</div>${r.fails.length?`<div class="fail">Misses: ${r.fails.map(k=>BY[k].label.toLowerCase()).join(", ")}</div>`:""}` : `<div class="s">parkland · not scored</div>`;
+    showTip(`<div class="n">${r.name}</div>${body}`,ev); })
+  .on("pointermove",moveTip).on("pointerleave",()=>{ state.hover=null; hideTip(); paint(); })
+  .on("click",(ev,d)=>{ const r=rowsByName[d.properties.name]; if(r.residential) select(r.name,false); });
+pinSel.on("pointerenter",(ev,d)=>showTip(`<div class="n">${d.kind==="watch"?"<span style=\"color:var(--bad)\">●</span>":"<span style=\"color:var(--accent)\">●</span>"} ${d.label}</div><div class="s">${d.kind==="watch"?"flagged":"recommended"} in ${d.w} thread${d.w>1?"s":""}</div><div class="d">“${d.quote}”</div><div class="d" style="color:var(--ink-3)">${d.src}</div>`,ev)).on("pointermove",moveTip).on("pointerleave",hideTip)
+  .on("click",(ev,d)=>{ ev.stopPropagation(); select(d.nbhd,true); });
+
+// ---------- legend ----------
+function renderLegend(){
+  const el=document.getElementById("legend"); if(window.innerWidth<=760) return; el.style.display="block";
+  if(state.layer==="match"){ el.innerHTML=`<div class="t">Match score — how well each neighborhood fits your weights</div><div class="ramp"></div><div class="ticks"><span>weaker fit (${d3.min(RES,r=>r.match).toFixed(0)})</span><span>stronger fit (${d3.max(RES,r=>r.match).toFixed(0)})</span></div><div class="key"><span><span class="sw" style="background:repeating-linear-gradient(45deg,var(--fail) 0 1px,transparent 1px 4px);border:1px solid var(--line)"></span>misses a minimum</span><span><span class="sw" style="background:var(--park)"></span>parkland</span><span><span class="sw" style="background:var(--accent);border-radius:50%;width:10px"></span>loved blocks · <span class="sw" style="border:2px solid var(--bad);border-radius:50%;width:8px;height:8px;background:#fff"></span>watch-outs (zoom in)</span></div>`; return; }
+  const m=BY[state.layer]; const vals=RES.map(r=>r[m.key]).filter(v=>v!=null); const q=p=>d3.quantile(vals,p);
+  const t = m.dir>0 ? [q(0),q(.5),q(1)] : [q(1),q(.5),q(0)];
+  el.innerHTML=`<div class="t">${m.label} <span style="color:var(--ink-3);font-weight:400">· ${m.unit}</span></div><div class="ramp"></div><div class="ticks"><span>${m.fmt(t[0])}</span><span>median ${m.fmt(t[1])}</span><span>${m.fmt(t[2])}</span></div><div class="key">Deeper red = better on this measure (percentile across ${RES.length} residential neighborhoods)</div>`;
+}
+
+// ---------- search ----------
+const dl=document.getElementById("nbhds"); dl.innerHTML = RES.map(r=>`<option value="${r.name}">`).join("");
+document.getElementById("q").addEventListener("change",e=>{ const n=e.target.value; if(rowsByName[n]&&rowsByName[n].residential){ state.selected=null; select(n,true); e.target.value=""; } });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && state.selected) select(state.selected); });
+
+// ---------- zoom buttons ----------
+document.getElementById("zin").onclick=()=>svg.transition().duration(250).call(zoom.scaleBy,1.6);
+document.getElementById("zout").onclick=()=>svg.transition().duration(250).call(zoom.scaleBy,1/1.6);
+document.getElementById("zreset").onclick=()=>svg.transition().duration(400).call(zoom.transform,d3.zoomIdentity);
+
+// ---------- about ----------
+document.getElementById("about").innerHTML = METRICS.map(m=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div style="font-weight:600">${m.label} <span style="color:var(--ink-3);font-weight:400">· ${m.unit}</span></div><div style="color:var(--ink-2);font-size:12px">${m.about}</div></div>`).join("") +
+ `<div style="padding:8px 0;color:var(--ink-2);font-size:12px">Scores are percentile ranks across the ${RES.length} residential neighborhoods (parks excluded), weighted by your importance sliders. Minimums are applied in real units. Built ${DATA.built}; crime and 311 windows are Oct 2025 – Oct 2026. Crowd data: ${DATA.crowd.n_mentions} mentions, ${DATA.crowd.places.length} mapped places.</div>`;
+document.getElementById("attrib").innerHTML = `<b>Static snapshot of public data, ${DATA.built}. Not live.</b> <b>Sources</b> Crime & 311: DataSF (SFPD incident reports, 311 cases) · Population: ACS 2019–23 via DataSF · Rent: Zillow ZORI, Aug 2026, by ZIP · Walk/Transit/Bike: Walk Score · Sunshine & temperature: NOAA HRRR via Open-Meteo, Jun–Sep 2024–25 · Crashes: DataSF Vision Zero · Street trees: DataSF tree inventory · Transit times: Google Maps (Oct 2026 snapshot) · Terrain: SRTM via Open-Meteo · Parks, roads, cafés: SF Rec & Park + OpenStreetMap contributors · Loved blocks & sentiment: short excerpts from ~310 public comments on r/AskSF, r/sanfrancisco, r/SFbitcheswithtaste, r/BayAreaRealEstate, Quora, Blind (collected Oct 2026 via search-engine indexes)`;
+
+// ---------- boot ----------
+buildMetrics(); compute(); layout(); paint();
+</script>

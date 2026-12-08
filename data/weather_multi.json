@@ -1,0 +1,289 @@
+{
+ "Western Addition": {
+  "sun": 10.07,
+  "pm": 24.96,
+  "am": 68.98,
+  "hi": 69.87,
+  "n_points": 2
+ },
+ "West of Twin Peaks": {
+  "sun": 6.64,
+  "pm": 56.97,
+  "am": 79.74,
+  "hi": 64.82,
+  "n_points": 5
+ },
+ "Visitacion Valley": {
+  "sun": 10.55,
+  "pm": 26.48,
+  "am": 65.79,
+  "hi": 71.66,
+  "n_points": 1
+ },
+ "Twin Peaks": {
+  "sun": 8.7,
+  "pm": 47.84,
+  "am": 72.58,
+  "hi": 66.41,
+  "n_points": 2
+ },
+ "South of Market": {
+  "sun": 10.52,
+  "pm": 21.73,
+  "am": 65.02,
+  "hi": 71.65,
+  "n_points": 2
+ },
+ "Treasure Island": {
+  "sun": 9.42,
+  "pm": 25.87,
+  "am": 75.49,
+  "hi": 65.46,
+  "n_points": 2
+ },
+ "Presidio Heights": {
+  "sun": 8.68,
+  "pm": 43.36,
+  "am": 71.23,
+  "hi": 66.71,
+  "n_points": 1
+ },
+ "Presidio": {
+  "sun": 8.14,
+  "pm": 46.82,
+  "am": 73.19,
+  "hi": 66.7,
+  "n_points": 5
+ },
+ "Potrero Hill": {
+  "sun": 10.34,
+  "pm": 23.03,
+  "am": 65.59,
+  "hi": 71.36,
+  "n_points": 2
+ },
+ "Portola": {
+  "sun": 10.55,
+  "pm": 26.48,
+  "am": 65.79,
+  "hi": 71.48,
+  "n_points": 1
+ },
+ "Pacific Heights": {
+  "sun": 9.38,
+  "pm": 34.16,
+  "am": 70.1,
+  "hi": 68.0,
+  "n_points": 2
+ },
+ "Outer Richmond": {
+  "sun": 5.98,
+  "pm": 60.64,
+  "am": 81.02,
+  "hi": 63.81,
+  "n_points": 4
+ },
+ "Outer Mission": {
+  "sun": 7.52,
+  "pm": 53.74,
+  "am": 78.32,
+  "hi": 66.63,
+  "n_points": 2
+ },
+ "Sunset/Parkside": {
+  "sun": 5.3,
+  "pm": 63.79,
+  "am": 82.55,
+  "hi": 63.65,
+  "n_points": 7
+ },
+ "Oceanview/Merced/Ingleside": {
+  "sun": 6.28,
+  "pm": 58.37,
+  "am": 80.44,
+  "hi": 65.06,
+  "n_points": 2
+ },
+ "North Beach": {
+  "sun": 10.07,
+  "pm": 24.96,
+  "am": 68.98,
+  "hi": 70.2,
+  "n_points": 1
+ },
+ "Noe Valley": {
+  "sun": 8.7,
+  "pm": 47.84,
+  "am": 72.58,
+  "hi": 67.09,
+  "n_points": 2
+ },
+ "Lone Mountain/USF": {
+  "sun": 8.68,
+  "pm": 43.36,
+  "am": 71.23,
+  "hi": 66.53,
+  "n_points": 1
+ },
+ "Lincoln Park": {
+  "sun": 5.98,
+  "pm": 60.64,
+  "am": 81.02,
+  "hi": 63.76,
+  "n_points": 1
+ },
+ "Seacliff": {
+  "sun": 5.98,
+  "pm": 60.64,
+  "am": 81.02,
+  "hi": 64.04,
+  "n_points": 1
+ },
+ "Nob Hill": {
+  "sun": 10.07,
+  "pm": 24.96,
+  "am": 68.98,
+  "hi": 69.37,
+  "n_points": 1
+ },
+ "Mission Bay": {
+  "sun": 10.52,
+  "pm": 21.73,
+  "am": 65.02,
+  "hi": 71.74,
+  "n_points": 2
+ },
+ "Mission": {
+  "sun": 10.52,
+  "pm": 21.73,
+  "am": 65.02,
+  "hi": 71.53,
+  "n_points": 4
+ },
+ "Russian Hill": {
+  "sun": 10.07,
+  "pm": 24.96,
+  "am": 68.98,
+  "hi": 69.66,
+  "n_points": 1
+ },
+ "Marina": {
+  "sun": 10.07,
+  "pm": 24.96,
+  "am": 68.98,
+  "hi": 70.23,
+  "n_points": 2
+ },
+ "Lakeshore": {
+  "sun": 4.95,
+  "pm": 67.28,
+  "am": 84.18,
+  "hi": 63.95,
+  "n_points": 6
+ },
+ "Tenderloin": {
+  "sun": 10.07,
+  "pm": 24.96,
+  "am": 68.98,
+  "hi": 70.09,
+  "n_points": 1
+ },
+ "McLaren Park": {
+  "sun": 8.96,
+  "pm": 40.6,
+  "am": 71.48,
+  "hi": 67.97,
+  "n_points": 1
+ },
+ "Japantown": {
+  "sun": 10.07,
+  "pm": 24.96,
+  "am": 68.98,
+  "hi": 69.84,
+  "n_points": 1
+ },
+ "Inner Sunset": {
+  "sun": 7.17,
+  "pm": 54.23,
+  "am": 76.88,
+  "hi": 64.22,
+  "n_points": 2
+ },
+ "Hayes Valley": {
+  "sun": 9.38,
+  "pm": 34.16,
+  "am": 70.1,
+  "hi": 68.59,
+  "n_points": 2
+ },
+ "Haight Ashbury": {
+  "sun": 8.7,
+  "pm": 47.84,
+  "am": 72.58,
+  "hi": 67.18,
+  "n_points": 1
+ },
+ "Golden Gate Park": {
+  "sun": 6.52,
+  "pm": 57.19,
+  "am": 79.07,
+  "hi": 64.55,
+  "n_points": 5
+ },
+ "Inner Richmond": {
+  "sun": 8.68,
+  "pm": 43.36,
+  "am": 71.23,
+  "hi": 67.07,
+  "n_points": 1
+ },
+ "Glen Park": {
+  "sun": 8.76,
+  "pm": 49.11,
+  "am": 76.19,
+  "hi": 67.04,
+  "n_points": 1
+ },
+ "Financial District/South Beach": {
+  "sun": 10.29,
+  "pm": 23.34,
+  "am": 67.0,
+  "hi": 70.94,
+  "n_points": 2
+ },
+ "Excelsior": {
+  "sun": 8.86,
+  "pm": 44.86,
+  "am": 73.84,
+  "hi": 67.83,
+  "n_points": 2
+ },
+ "Chinatown": {
+  "sun": 10.07,
+  "pm": 24.96,
+  "am": 68.98,
+  "hi": 70.02,
+  "n_points": 1
+ },
+ "Castro/Upper Market": {
+  "sun": 8.7,
+  "pm": 47.84,
+  "am": 72.58,
+  "hi": 67.63,
+  "n_points": 2
+ },
+ "Bernal Heights": {
+  "sun": 9.47,
+  "pm": 36.72,
+  "am": 71.17,
+  "hi": 69.53,
+  "n_points": 2
+ },
+ "Bayview Hunters Point": {
+  "sun": 10.33,
+  "pm": 25.25,
+  "am": 65.99,
+  "hi": 71.72,
+  "n_points": 7
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "Western Addition": {
+  "n": 25,
+  "mean_m": 51.5,
+  "sd_m": 14.1,
+  "range_m": 52.0,
+  "mean_step_m": 6.9
+ },
+ "West of Twin Peaks": {
+  "n": 100,
+  "mean_m": 129.3,
+  "sd_m": 45.4,
+  "range_m": 211.0,
+  "mean_step_m": 19.4
+ },
+ "Visitacion Valley": {
+  "n": 28,
+  "mean_m": 43.2,
+  "sd_m": 23.1,
+  "range_m": 90.0,
+  "mean_step_m": 12.3
+ },
+ "Twin Peaks": {
+  "n": 25,
+  "mean_m": 195.4,
+  "sd_m": 36.5,
+  "range_m": 124.0,
+  "mean_step_m": 30.0
+ },
+ "South of Market": {
+  "n": 37,
+  "mean_m": 12.3,
+  "sd_m": 4.7,
+  "range_m": 21.0,
+  "mean_step_m": 4.1
+ },
+ "Treasure Island": {
+  "n": 37,
+  "mean_m": 15.2,
+  "sd_m": 23.4,
+  "range_m": 90.0,
+  "mean_step_m": 6.3
+ },
+ "Presidio Heights": {
+  "n": 22,
+  "mean_m": 80.2,
+  "sd_m": 12.0,
+  "range_m": 38.0,
+  "mean_step_m": 10.6
+ },
+ "Presidio": {
+  "n": 100,
+  "mean_m": 49.5,
+  "sd_m": 34.1,
+  "range_m": 120.0,
+  "mean_step_m": 17.4
+ },
+ "Potrero Hill": {
+  "n": 49,
+  "mean_m": 29.1,
+  "sd_m": 25.1,
+  "range_m": 95.0,
+  "mean_step_m": 15.2
+ },
+ "Portola": {
+  "n": 34,
+  "mean_m": 46.8,
+  "sd_m": 27.1,
+  "range_m": 98.0,
+  "mean_step_m": 13.0
+ },
+ "Pacific Heights": {
+  "n": 34,
+  "mean_m": 76.3,
+  "sd_m": 17.5,
+  "range_m": 72.0,
+  "mean_step_m": 11.6
+ },
+ "Outer Richmond": {
+  "n": 71,
+  "mean_m": 51.6,
+  "sd_m": 19.8,
+  "range_m": 91.0,
+  "mean_step_m": 9.1
+ },
+ "Outer Mission": {
+  "n": 41,
+  "mean_m": 65.2,
+  "sd_m": 17.8,
+  "range_m": 59.0,
+  "mean_step_m": 9.4
+ },
+ "Sunset/Parkside": {
+  "n": 100,
+  "mean_m": 50.6,
+  "sd_m": 33.6,
+  "range_m": 135.0,
+  "mean_step_m": 22.4
+ },
+ "Oceanview/Merced/Ingleside": {
+  "n": 44,
+  "mean_m": 98.5,
+  "sd_m": 20.5,
+  "range_m": 84.0,
+  "mean_step_m": 10.7
+ },
+ "North Beach": {
+  "n": 20,
+  "mean_m": 19.8,
+  "sd_m": 19.5,
+  "range_m": 69.0,
+  "mean_step_m": 12.9
+ },
+ "Noe Valley": {
+  "n": 44,
+  "mean_m": 93.9,
+  "sd_m": 44.4,
+  "range_m": 163.0,
+  "mean_step_m": 28.2
+ },
+ "Lone Mountain/USF": {
+  "n": 25,
+  "mean_m": 85.2,
+  "sd_m": 11.9,
+  "range_m": 40.0,
+  "mean_step_m": 8.1
+ },
+ "Lincoln Park": {
+  "n": 20,
+  "mean_m": 70.5,
+  "sd_m": 38.4,
+  "range_m": 118.0,
+  "mean_step_m": 25.6
+ },
+ "Seacliff": {
+  "n": 8,
+  "mean_m": 39.8,
+  "sd_m": 14.0,
+  "range_m": 44.0,
+  "mean_step_m": 11.4
+ },
+ "Nob Hill": {
+  "n": 17,
+  "mean_m": 79.1,
+  "sd_m": 15.1,
+  "range_m": 49.0,
+  "mean_step_m": 9.1
+ },
+ "Mission Bay": {
+  "n": 34,
+  "mean_m": 4.9,
+  "sd_m": 3.7,
+  "range_m": 17.0,
+  "mean_step_m": 3.8
+ },
+ "Mission": {
+  "n": 81,
+  "mean_m": 18.8,
+  "sd_m": 8.5,
+  "range_m": 40.0,
+  "mean_step_m": 5.6
+ },
+ "Russian Hill": {
+  "n": 21,
+  "mean_m": 48.1,
+  "sd_m": 24.8,
+  "range_m": 85.0,
+  "mean_step_m": 16.9
+ },
+ "Marina": {
+  "n": 43,
+  "mean_m": 17.0,
+  "sd_m": 12.2,
+  "range_m": 47.0,
+  "mean_step_m": 6.4
+ },
+ "Lakeshore": {
+  "n": 100,
+  "mean_m": 26.2,
+  "sd_m": 19.0,
+  "range_m": 74.0,
+  "mean_step_m": 13.6
+ },
+ "Tenderloin": {
+  "n": 17,
+  "mean_m": 34.3,
+  "sd_m": 11.1,
+  "range_m": 38.0,
+  "mean_step_m": 9.4
+ },
+ "McLaren Park": {
+  "n": 28,
+  "mean_m": 99.7,
+  "sd_m": 27.8,
+  "range_m": 122.0,
+  "mean_step_m": 18.3
+ },
+ "Japantown": {
+  "n": 4,
+  "mean_m": 54.2,
+  "sd_m": 8.3,
+  "range_m": 23.0,
+  "mean_step_m": 11.3
+ },
+ "Inner Sunset": {
+  "n": 62,
+  "mean_m": 135.6,
+  "sd_m": 46.0,
+  "range_m": 184.0,
+  "mean_step_m": 27.5
+ },
+ "Hayes Valley": {
+  "n": 21,
+  "mean_m": 46.1,
+  "sd_m": 17.7,
+  "range_m": 56.0,
+  "mean_step_m": 9.8
+ },
+ "Haight Ashbury": {
+  "n": 24,
+  "mean_m": 87.9,
+  "sd_m": 19.4,
+  "range_m": 76.0,
+  "mean_step_m": 11.5
+ },
+ "Golden Gate Park": {
+  "n": 74,
+  "mean_m": 58.1,
+  "sd_m": 25.6,
+  "range_m": 91.0,
+  "mean_step_m": 9.4
+ },
+ "Inner Richmond": {
+  "n": 33,
+  "mean_m": 61.7,
+  "sd_m": 7.6,
+  "range_m": 34.0,
+  "mean_step_m": 4.5
+ },
+ "Glen Park": {
+  "n": 28,
+  "mean_m": 115.4,
+  "sd_m": 41.8,
+  "range_m": 139.0,
+  "mean_step_m": 30.9
+ },
+ "Financial District/South Beach": {
+  "n": 47,
+  "mean_m": 13.2,
+  "sd_m": 12.8,
+  "range_m": 66.0,
+  "mean_step_m": 10.7
+ },
+ "Excelsior": {
+  "n": 58,
+  "mean_m": 80.8,
+  "sd_m": 20.7,
+  "range_m": 90.0,
+  "mean_step_m": 12.9
+ },
+ "Chinatown": {
+  "n": 9,
+  "mean_m": 41.7,
+  "sd_m": 18.8,
+  "range_m": 64.0,
+  "mean_step_m": 18.6
+ },
+ "Castro/Upper Market": {
+  "n": 39,
+  "mean_m": 74.3,
+  "sd_m": 39.5,
+  "range_m": 164.0,
+  "mean_step_m": 26.6
+ },
+ "Bernal Heights": {
+  "n": 48,
+  "mean_m": 49.2,
+  "sd_m": 26.1,
+  "range_m": 125.0,
+  "mean_step_m": 16.2
+ },
+ "Bayview Hunters Point": {
+  "n": 100,
+  "mean_m": 15.8,
+  "sd_m": 20.0,
+  "range_m": 112.0,
+  "mean_step_m": 12.8
+ }
+}

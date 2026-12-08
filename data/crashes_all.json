@@ -1,0 +1,42 @@
+[{"analysis_neighborhood":"Chinatown","n":"165","inj":"185","killed":"1"}
+,{"analysis_neighborhood":"Potrero Hill","n":"137","inj":"154","killed":"1"}
+,{"n":"66","inj":"73","killed":"2"}
+,{"analysis_neighborhood":"Presidio Heights","n":"75","inj":"83","killed":"0"}
+,{"analysis_neighborhood":"Sunset/Parkside","n":"378","inj":"495","killed":"3"}
+,{"analysis_neighborhood":"Lone Mountain/USF","n":"156","inj":"192","killed":"0"}
+,{"analysis_neighborhood":"Mission Bay","n":"237","inj":"273","killed":"2"}
+,{"analysis_neighborhood":"Outer Richmond","n":"206","inj":"265","killed":"3"}
+,{"analysis_neighborhood":"Twin Peaks","n":"33","inj":"39","killed":"1"}
+,{"analysis_neighborhood":"Financial District/South Beach","n":"717","inj":"841","killed":"6"}
+,{"analysis_neighborhood":"Bernal Heights","n":"272","inj":"340","killed":"2"}
+,{"analysis_neighborhood":"Pacific Heights","n":"189","inj":"240","killed":"1"}
+,{"analysis_neighborhood":"South of Market","n":"1056","inj":"1276","killed":"12"}
+,{"analysis_neighborhood":"Presidio","n":"8","inj":"9","killed":"0"}
+,{"analysis_neighborhood":"Glen Park","n":"38","inj":"48","killed":"0"}
+,{"analysis_neighborhood":"Golden Gate Park","n":"246","inj":"311","killed":"4"}
+,{"analysis_neighborhood":"Castro/Upper Market","n":"238","inj":"272","killed":"0"}
+,{"analysis_neighborhood":"Oceanview/Merced/Ingleside","n":"164","inj":"227","killed":"4"}
+,{"analysis_neighborhood":"Lakeshore","n":"184","inj":"258","killed":"1"}
+,{"analysis_neighborhood":"Noe Valley","n":"113","inj":"142","killed":"1"}
+,{"analysis_neighborhood":"Visitacion Valley","n":"58","inj":"76","killed":"1"}
+,{"analysis_neighborhood":"Nob Hill","n":"244","inj":"296","killed":"4"}
+,{"analysis_neighborhood":"West of Twin Peaks","n":"282","inj":"351","killed":"8"}
+,{"analysis_neighborhood":"Japantown","n":"81","inj":"99","killed":"0"}
+,{"analysis_neighborhood":"Inner Sunset","n":"163","inj":"198","killed":"1"}
+,{"analysis_neighborhood":"Treasure Island","n":"15","inj":"16","killed":"1"}
+,{"analysis_neighborhood":"Inner Richmond","n":"107","inj":"129","killed":"2"}
+,{"analysis_neighborhood":"Marina","n":"279","inj":"342","killed":"4"}
+,{"analysis_neighborhood":"Russian Hill","n":"168","inj":"216","killed":"0"}
+,{"analysis_neighborhood":"Lincoln Park","n":"6","inj":"7","killed":"0"}
+,{"analysis_neighborhood":"McLaren Park","n":"15","inj":"25","killed":"0"}
+,{"analysis_neighborhood":"Western Addition","n":"430","inj":"514","killed":"5"}
+,{"analysis_neighborhood":"Tenderloin","n":"783","inj":"904","killed":"6"}
+,{"analysis_neighborhood":"Seacliff","n":"8","inj":"11","killed":"0"}
+,{"analysis_neighborhood":"Bayview Hunters Point","n":"881","inj":"1160","killed":"8"}
+,{"analysis_neighborhood":"Haight Ashbury","n":"135","inj":"146","killed":"0"}
+,{"analysis_neighborhood":"Portola","n":"164","inj":"206","killed":"3"}
+,{"analysis_neighborhood":"Excelsior","n":"253","inj":"325","killed":"3"}
+,{"analysis_neighborhood":"Outer Mission","n":"318","inj":"425","killed":"6"}
+,{"analysis_neighborhood":"Mission","n":"1461","inj":"1797","killed":"15"}
+,{"analysis_neighborhood":"Hayes Valley","n":"352","inj":"440","killed":"2"}
+,{"analysis_neighborhood":"North Beach","n":"148","inj":"171","killed":"2"}]
